@@ -76,7 +76,7 @@ Print the plan without starting anything:
 uv run norvale-simulate --run ../norvale-run --plan
 ```
 
-To run Norvale on its real software, you need a Linux Docker host and locally built images. Follow [Generating a run](docs/GENERATING.md), then add `--offline` to use fixed decision rules with no model calls. Runs without `--offline` make **paid** model calls and have no built-in spending limit.
+To run Norvale on its real software, you need a Linux Docker host and locally built images. Follow [these steps](packages/environments/README.md#run-the-company), which use fixed decision rules and no model calls. Runs without `--offline` make **paid** model calls and have no built-in spending limit.
 
 ## How it works
 
@@ -146,9 +146,9 @@ The sample arrives at 08:45, waits for the analyst's 09:00 shift, and finishes a
 
 | Path | Contents |
 | --- | --- |
-| `packages/engine` | Clock, event queue, SQLite checkpoints and forking. Knows nothing about any company |
-| `packages/components` | Reusable parts, such as a heated tank and application clients |
-| `packages/environments` | Norvale: roles, rules, software integrations and lake |
+| [`packages/engine`](packages/engine/README.md) | Clock, event queue, SQLite checkpoints and forking. Knows nothing about any company |
+| [`packages/components`](packages/components/README.md) | Reusable parts, such as a heated tank and application clients |
+| [`packages/environments`](packages/environments/README.md) | Norvale: roles, rules, software integrations and lake |
 | `contracts` | Offline tests |
 | `docs` | [Architecture](docs/ARCHITECTURE.md), [roles and software](docs/roles-and-software.md), [behaviour](docs/BEHAVIOUR.md), [generating a run](docs/GENERATING.md) |
 

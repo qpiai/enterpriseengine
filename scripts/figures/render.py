@@ -1,6 +1,7 @@
 """Render the README figures. The fork story uses the run in docs/examples/fork_tank.py.
 
 INTER_FONT=inter.woff2 uv run --with playwright python scripts/figures/render.py   (needs Chromium and ffmpeg)
+Add figure names to redraw only those.
 """
 
 import base64
@@ -33,7 +34,8 @@ def main():
         page.evaluate("d => { window.DATA = d; draw('map', 0); return document.fonts.ready }", experiment())
         page.wait_for_timeout(500)
         page.screenshot(path=OUT / "company-map.png")
-        for name, seconds, poster in (("fork", 18, 16), ("loop", 19.2, 9.0)):
+        figures = [("fork", 18, 16), ("loop", 19.2, 9), ("engine", 21, 20), ("tank", 15, 13), ("order", 19.8, 18.8)]
+        for name, seconds, poster in [f for f in figures if not sys.argv[1:] or f[0] in sys.argv[1:]]:
             page.evaluate("a => draw(...a)", [name, poster])
             page.screenshot(path=OUT / f"{name}-still.png")
             for i in range(round(seconds * FPS)):

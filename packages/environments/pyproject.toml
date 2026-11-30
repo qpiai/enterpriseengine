@@ -5,6 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "enterpriseengine-environments"
 version = "0.1.0"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["enterpriseengine>=0.3.0", "enterpriseengine-components>=0.1.0"]
 

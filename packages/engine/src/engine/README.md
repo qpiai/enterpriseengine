@@ -1,6 +1,6 @@
 # Durable engine runtime
 
-Install the [Python library](../../../../README.md#install-and-use-from-python) and import `Engine` from `enterpriseengine`. The root README has a complete working company you can paste into a new file. Use the [architecture guide](../../../../docs/ENGINE-ARCHITECTURE.md) for the event flow and the [input reference](../../../../docs/ENGINE-INPUTS.md) for the Python and JSON contracts.
+Install the [Python library](../../README.md#quickstart) and import `Engine` from `enterpriseengine`. The package README has a complete working company you can paste into a new file. Use the [architecture guide](https://github.com/debsagar/enterpriseengine/blob/dev/docs/ENGINE-ARCHITECTURE.md) for the event flow and the [input reference](https://github.com/debsagar/enterpriseengine/blob/dev/docs/ENGINE-INPUTS.md) for the Python and JSON contracts.
 
 Resume against the same directory and native records with the original seed,
 configuration and consumer identity. Identity includes the consumer class's

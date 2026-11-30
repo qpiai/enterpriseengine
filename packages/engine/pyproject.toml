@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "enterpriseengine"
 version = "0.3.0"
 description = "A durable business-time simulation engine for modeling enterprise decisions and generating inspectable histories"
-readme = "src/engine/README.md"
+readme = "README.md"
 requires-python = ">=3.10"
 classifiers = ["Operating System :: POSIX", "Programming Language :: Python :: 3"]
 

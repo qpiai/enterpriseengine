@@ -132,6 +132,6 @@ restart: 2 revisions, old Part 10, new Part 13
   recorded. A receipt for A was rejected as proof for B. After restarting the
   API and client, both pins resolved to their original native revisions and
   receipt IDs, and export matched the saved pre-restart snapshot.
-- Release offline checks passed ([`scripts/check_data.py`](../../../../../../../scripts/check_data.py),
+- Release offline checks passed ([`scripts/check_data.py`](https://github.com/debsagar/enterpriseengine/blob/dev/scripts/check_data.py),
   [`check_core.py`](../../native/check_core.py), [`check_routing.py`](../../native/check_routing.py), [`check_retry.py`](../../native/check_retry.py),
   and `norvale-generate --help`). Frozen business exports were left intact.

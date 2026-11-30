@@ -93,5 +93,68 @@ function map(){
   if(i==0)s+=R(x,406,352,112,12,'#fff','#b9cbea',2)+R(x,406,352,24,0,'#46597a')+T(x+176,468,'ERPNext',29,INK,'middle',750)+T(x+176,501,'orders, stock, suppliers, cash',21,MUTE,'middle',600);if(i>1)s+=R(x,406,172,112,12,'#fff','#b9cbea',2)+R(x,406,172,24,0,'#46597a')+T(x+86,468,a,29,INK,'middle',750)+T(x+86,501,d,21,MUTE,'middle',600)});
  s+=T(64,668,'📅 work shifts &#160; · &#160; 🧍 waiting in line &#160; · &#160; 🌡️ tanks and machines',29,INK,'start',600)+T(64,704,'Freeze it, copy it, and ask “what if?”',24,MUTE,'start',600);
  return s}
-function draw(name,t){document.getElementById('s').innerHTML=name=='fork'?fork(t,DATA):name=='loop'?loop(t):map()}
+// packages/engine: one person, two jobs, a power cut, a copy. Times match that README's example.
+const ENGINE=21;
+function engine(t){
+ const X=m=>355+(m-525)/100*755,hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
+ const m=t<2.5?525:t<3?mix(525,540,seg(t,2.5,3)):t<6?mix(540,550,seg(t,3.4,5.4)):t<9?mix(550,560,seg(t,6,8)):t<14?560:t<15?mix(560,600,seg(t,14,14.8)):mix(600,610,seg(t,17.4,18.6));
+ const dark=seg(t,8.2,8.5)*(1-seg(t,10.8,11.1)),k=seg(t,15,16),bDone=t>=12.6;
+ let s=bg()+head([[0,2.5,'Two jobs arrive. One person.'],[2.5,5.8,'Job A goes first. B waits.'],[5.8,8.2,'Then B has its turn'],[8.2,10.9,'Power cut, just as B finishes!'],[10.9,14,'Restart. Only B runs again.'],[14,15,'Nothing else to do until 10:00'],[15,17,'Copy the whole day'],[17,21.1,'Add job C to the copy only']],t,'');
+ const lane=(y,label,icon,copy,mm)=>{
+  let g=R(40,y,1120,284,22,CARD,copy?BLUE:EDGE,copy?4:2)+T(160,y+130,icon,84,INK,'middle')+T(160,y+192,label,29,copy?BLUE:INK,'middle',750);
+  g+=R(X(540),y+68,X(624)-X(540),128,12,'#fff8e6')+`<path d="M350 ${y+210}H1120" stroke="#b5bcc6" stroke-width="5"/>`;
+  for(const q of[540,560,580,600])g+=`<path d="M${X(q)} ${y+203}v14" stroke="#8c97a5" stroke-width="4"/>`+T(X(q),y+258,hm(q),34,MUTE,'middle',650);
+  g+=`<path d="M${X(mm)} ${y+56}V${y+214}" stroke="${RED}" stroke-width="4"/>`;
+  const wait=(x,yy,n,c)=>R(x,yy,60,54,10,'#fff',c,3,'stroke-dasharray="7 5"')+T(x+30,yy+39,n,34,INK,'middle',800);
+  const job=(n,a,c,done)=>{const w=clamp((mm-a)/10);return R(X(a)+1,y+88,78,90,12,'#f4f5f7',c,3)+R(X(a)+1,y+88,78*w,90,12,c,'none',0,done?'':'opacity=".45"')+T(X(a)+40,y+145,done?n+' ✓':n,34,done?'#fff':INK,'middle',800)};
+  if(mm<540)g+=wait(262,y+78,'A',GREEN)+wait(262,y+140,'B',AMBER);
+  else g+=job('A',540,GREEN,mm>=550)+(mm<550?wait(X(550)+10,y+106,'B',AMBER):job('B',550,AMBER,bDone));
+  if(copy&&t>16.2)g+=t<17.4?wait(X(600)+10,y+106,'C',BLUE):job('C',600,BLUE,mm>=610);
+  g+=R(X(mm)-56,y+12,112,46,10,RED)+T(X(mm),y+47,hm(mm),34,'#fff','middle',800,'style="font-variant-numeric:tabular-nums"');
+  if(t>12.6)g+=G(seg(t,12.6,13),T(X(560)+18,y+146,'↻ restarted',32,'#8a5a00','start',750));return g};
+ if(k>0)s+=G(seg(t,15.5,16),lane(426,'The copy','🪞',true,m));
+ s+=lane(mix(238,110,k),k>.5?'Original':'One analyst','🧑‍🔬',false,Math.min(m,600));
+ if(dark>0)s+=R(40,238,1120,284,22,'#141a22','none',0,`opacity="${dark}"`)+G(dark,T(600,360,'🔌',90,INK,'middle')+T(600,440,'A is saved. B was not.',44,'#fff','middle',750));
+ for(const[a,b,l]of[[0,2.5,'Work starts at 09:00.'],[2.5,5.8,'One person does one job at a time.'],[5.8,8.2,'A is already saved on disk.'],[10.9,14,'The saved run continues. A is not redone.']]){const o=Math.min(seg(t,a,a+.3),1-seg(t,b-.25,b));if(o>0)s+=G(o,T(600,620,l,38,MUTE,'middle',650))}
+ if(t>18.6)s+=G(seg(t,18.6,19),T(600,749,'C is only in the copy. The original is untouched.',34,INK,'middle',750));
+ return s+R(0,0,1200,760,0,PAPER,'none',0,`opacity="${seg(t,20.7,21)}"`)}
+// packages/components: the tank's real temperature and purity after its steam fails.
+const TANK=15;
+function tank(t,D){
+ const P=[...D.shared,...D.branches.continue.points],m=t<12.4?mix(45,110,clamp((t-.8)/11.2)):110;
+ const pur=q=>tempAt(P.map(p=>[p[0],p[2]]),q),c=tempAt(P,m),pu=pur(m),off=m>=60,al=m>=71;
+ let s=bg()+head([[0,3.4,'Steam keeps the tank hot'],[3.4,5.2,'The steam stops. Heat falls.'],[5.2,7,'The low-heat alarm rings'],[7,15.1,'Heat falls first, purity later']],t,'minute '+Math.round(m));
+ s+=R(40,118,400,600,22,CARD,EDGE)+`<path d="M60 480H150" stroke="#c8ced6" stroke-width="24"/>`;
+ s+=off?`<path d="M74 462l36 36m0-36l-36 36" stroke="${RED}" stroke-width="10" stroke-linecap="round"/>`:[0,1,2].map(i=>{const k=(t*1.1+i/3)%1;return`<circle cx="${62+k*82}" cy="480" r="7" fill="#f08c2e"/>`}).join('');
+ s+=T(92,414,off?'No':'',27,RED,'middle',700)+T(92,444-(off?0:6),off?'steam':'Steam',27,off?RED:MUTE,'middle',700)+`<clipPath id="tk"><rect x="150" y="240" width="250" height="320" rx="40"/></clipPath>`;
+ let w='';for(let i=0;i<=250;i+=10)w+=` L${150+i} ${320+Math.sin(i/30+t*3.5)*6}`;
+ s+=`<g clip-path="url(#tk)">`+R(150,240,250,320,0,'#eef1f4')+`<path d="M150 560${w} L400 560Z" fill="${heat(c)}"/></g>`+R(150,240,250,320,40,'none','#56616e',7);
+ s+=T(275,470,c.toFixed(1)+'°C',56,'#fff','middle',800,'style="font-variant-numeric:tabular-nums"')+T(240,630,'Tank',34,INK,'middle',750)+T(240,674,'goal 78°C',28,MUTE,'middle',600);
+ if(al)s+=G(.55+.45*Math.sin(t*9),R(139,229,272,342,48,'none',RED,9))+T(400,250,'🚨',70,INK,'middle');
+ const chart=(y,name,unit,lo,hi,lim,f,bad,limName)=>{
+  const X=q=>510+(q-45)/65*600,Y=v=>y+232-(v-lo)/(hi-lo)*150;
+  let g=R(470,y,690,290,22,CARD,bad?RED:EDGE,bad?4:2)+T(500,y+48,name,31,INK,'start',750)+T(1130,y+48,f(m).toFixed(1)+unit,38,bad?RED:f(m)<lim?'#a86a00':GREEN,'end',800,'style="font-variant-numeric:tabular-nums"');
+  g+=`<path d="M510 ${Y(lim)}H1110" stroke="${RED}" stroke-width="3" stroke-dasharray="8 7"/>`+T(1110,Y(lim)-14,limName,25,RED,'end',650);
+  g+=`<path d="M${X(60)} ${y+66}V${y+244}" stroke="#b5bcc6" stroke-width="3" stroke-dasharray="4 7"/>`+(off&&unit!='%'?T(X(60)+12,y+88,'steam stops',26,MUTE,'start',600):'');let d='';for(let q=45;q<m;q+=.5)d+=`${d?'L':'M'}${X(q)} ${Y(f(q))}`;d+=`${d?'L':'M'}${X(m)} ${Y(f(m))}`;
+  g+=`<path d="${d}" fill="none" stroke="${BLUE}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(m)}" cy="${Y(f(m))}" r="10" fill="${bad?RED:BLUE}"/>`;
+  for(const q of[60,75,90,105])g+=T(X(q),y+276,q+(q==45?'':' min'),24,MUTE,'middle');return g};
+ const P1=chart(118,'Heat in the tank','°C',60,80,65,q=>tempAt(P,q),al,'alarm: sensor under 65°C'),P2=chart(428,'Purity meter','%',94,100,96,pur,pu<96,'too low under 96%');
+ return s+P1+P2+R(0,0,1200,760,0,PAPER,'none',0,`opacity="${seg(t,14.65,15)}"`)}
+// packages/environments: one customer order through each application.
+const ORDER=19.8;
+function order(t){
+ const D=3,i=Math.min(5,Math.floor(t/D)),u=t>=18?1:(t-i*D)/D;
+ const A=[['Sales · ERPNext','🧑‍💼','Take the order','Order saved'],['Planner · ERPNext','📐','Use approved design','from InvenTree'],['Factory · Odoo','👷','Make the batch','Batch made'],['Quality · QMS','🧪','Test the batch','Batch passed'],['Warehouse · ERPNext','🚚','Ship the goods','Delivery saved'],['Finance · ERPNext','💰','Get paid','Payment saved']];
+ let s=bg()+T(40,66,t>=18?'One order, one linked trail':'Follow one customer order',46,INK,'start',800);
+ const pos=[[40,96],[620,96],[620,318],[40,318],[40,540],[620,540]];
+ [[580,190,620,190],[890,290,890,318],[620,412,580,412],[310,512,310,540],[580,634,620,634]].forEach(([a,b,c,d],j)=>{const on=t>=(j+1)*D-.45,h=a==c?'m-12-13l12 13l12-13':c>a?'m-13-12l13 12l-13 12':'m13-12l-13 12l13 12';s+=`<path d="M${a} ${b}L${c} ${d}${h}" fill="none" stroke="${on?GREEN:'#cfc8b8'}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`});
+ A.forEach(([who,ic,job,rec],j)=>{const[x,y]=pos[j],on=j==i&&t<18,done=j<i||t>=18||on&&u>.6;
+  s+=R(x,y,540,194,20,on?'#fffdf6':CARD,on?AMBER:done?GREEN:EDGE,on?7:done?4:2)+`<path d="M${x} ${y+60}v-40a20 20 0 0 1 20-20h500a20 20 0 0 1 20 20v40z" fill="#46597a"/>`+T(x+24,y+42,`${j+1}. ${who}`,36,'#fff','start',750);
+  s+=T(x+66,y+152,ic,78,INK,'middle')+T(x+128,y+112,job,34,on||done?INK:MUTE,'start',750);
+  if(done)s+=T(x+128,y+164,'✓ '+rec,36,GREEN,'start',750);
+  else if(on&&j==4)s+=G(seg(u,.1,.25),T(x+128,y+164,'Test passed, so go',34,GREEN,'start',700));
+  else if(on)s+=R(x+128,y+140,380,24,12,'#eef1f4')+R(x+128,y+140,Math.max(24,380*seg(u,.1,.55)),24,12,AMBER)});
+ return s+R(0,0,1200,760,0,PAPER,'none',0,`opacity="${seg(t,19.5,19.8)}"`)}
+const FIGURES={fork,loop,engine,tank,order,map};
+function draw(name,t){document.getElementById('s').innerHTML=FIGURES[name](t,window.DATA)}
 </script>
