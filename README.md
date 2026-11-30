@@ -70,7 +70,7 @@ Both branches copy the same clock, queue and plant state. One operator slows the
 Print the plan without starting anything:
 
 ```bash
-uv run norvale-simulate --run runs/norvale --plan
+uv run norvale-simulate --run ../norvale-run --plan
 ```
 
 To run Norvale on its real software, you need a Linux Docker host and locally built images. Follow [Generating a run](docs/GENERATING.md), then add `--offline` to use fixed decision rules with no model calls. Runs without `--offline` make **paid** model calls and have no built-in spending limit.
