@@ -1,0 +1,97 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><svg id="s" xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Inter,Noto Color Emoji"></svg>
+<script>
+const INK='#1d2733',MUTE='#5f6c7b',PAPER='#f6f3ec',CARD='#ffffff',EDGE='#d9d3c5',GREEN='#2f8f4e',RED='#cf3f36',BLUE='#2f6fde',AMBER='#e39b1b';
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},seg=(t,a,b)=>ease((t-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k;
+const T=(x,y,s,z=28,c=INK,a='start',w=500,e='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}" font-weight="${w}" ${e}>${s}</text>`;
+const R=(x,y,w,h,r,f,st='none',sw=2,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${st}" stroke-width="${sw}" ${e}/>`;
+const G=(o,s,e='')=>`<g opacity="${o}" ${e}>${s}</g>`;
+const rgb=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(mix(v,b[i],k)))+')';
+const heat=t=>t<68?rgb([62,134,196],[226,168,50],clamp((t-62.5)/5.5)):rgb([226,168,50],[238,122,40],clamp((t-68)/10));
+const bg=()=>R(0,0,1200,760,0,PAPER);
+function tempAt(pts,m){let p=pts[0];for(const q of pts){if(q[0]>=m)return q[0]==p[0]?q[1]:mix(p[1],q[1],(m-p[0])/(q[0]-p[0]));p=q}return p[1]}
+function box(x,y,o=1,dy=0){return G(o,R(x,y-dy,46,40,5,'#c99a5b','#8f6733')+`<path d="M${x+18} ${y-dy}v14h10v-14" fill="#e8c998"/>`)}
+// One factory: tank, lab, truck. Every visible state comes from the arguments.
+function world(y,o){
+ let s=R(40,y,1120,300,22,CARD,o.color||EDGE,o.color?4:2);
+ if(o.who)s+=G(o.who,T(150,y+118,o.icon,84,INK,'middle')+T(150,y+182,o.label,30,o.color,'middle',750)+T(150,y+220,o.sub,24,MUTE,'middle'));
+ else s+=G(1-(o.split||0),T(150,y+140,'🏭',96,INK,'middle')+T(150,y+200,'One factory',30,INK,'middle',700));
+ // steam pipe and tank
+ const x=330,ty=y+52,c=heat(o.temp);
+ s+=`<path d="M${x-58} ${ty+118}H${x}" stroke="${o.steam?'#c8ced6':'#c8ced6'}" stroke-width="16"/>`;
+ if(o.steam)for(let i=0;i<3;i++){const k=(o.t*1.1+i/3)%1;s+=`<circle cx="${x-58+k*50}" cy="${ty+118}" r="5" fill="#f08c2e" opacity="${1-k*.4}"/>`}
+ else s+=G(o.off??1,`<path d="M${x-42} ${ty+102}l28 32m0-32l-28 32" stroke="${RED}" stroke-width="7" stroke-linecap="round"/>`);
+ s+=`<clipPath id="c${y}"><rect x="${x}" y="${ty}" width="150" height="150" rx="26"/></clipPath><g clip-path="url(#c${y})">`+R(x,ty,150,150,0,'#eef1f4');
+ let wave='';for(let i=0;i<=150;i+=10)wave+=` L${x+i} ${ty+46+Math.sin(i/22+o.t*4)*4}`;
+ s+=`<path d="M${x} ${ty+150}${wave} L${x+150} ${ty+150}Z" fill="${c}"/></g>`+R(x,ty,150,150,26,'none','#56616e',5);
+ s+=T(x+75,ty+116,Math.round(o.temp)+'°C',40,'#fff','middle',800);
+ s+=T(x+75,ty+200,'Tank',28,INK,'middle',700);
+ if(o.alarm)s+=G(o.alarm*(.55+.45*Math.sin(o.t*9)),R(x-9,ty-9,168,168,34,'none',RED,7))+G(o.alarm,T(x+150,ty+16,'🚨',56,INK,'middle'));
+ s+=`<path d="M${x+165} ${ty+75}h60m-14-12l14 12l-14 12" fill="none" stroke="#b5bcc6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ // lab
+ const lx=650;
+ s+=R(lx-85,ty-6,170,162,18,o.lab?(o.ok?'#e6f4ea':'#fbe9e7'):'#f7f8fa',o.lab?(o.ok?GREEN:RED):EDGE,3);
+ if(o.lab)s+=G(o.lab,T(lx,ty+56,o.purity,38,o.ok?GREEN:RED,'middle',800)+T(lx,ty+96,'needs 96%',25,MUTE,'middle',600)+T(lx,ty+140,o.ok?'✓ Pass':'✕ Fail',32,o.ok?GREEN:RED,'middle',800));
+ else s+=T(lx,ty+98,'🔬',66,INK,'middle');
+ s+=T(lx,ty+200,o.lab?'Batch 2 purity':'Lab test',28,INK,'middle',700);
+ s+=`<path d="M${lx+98} ${ty+75}h44m-14-12l14 12l-14 12" fill="none" stroke="#b5bcc6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ // truck
+ const bx=812;
+ s+=R(bx,ty,262,122,10,'#eef1f4','#56616e',4)+`<path d="M${bx+262} ${ty+42}h34l28 34v46h-62z" fill="#5b7fb8" stroke="#56616e" stroke-width="4" stroke-linejoin="round"/>`;
+ for(const w of[60,205,294])s+=`<circle cx="${bx+w}" cy="${ty+126}" r="18" fill="#333d49"/><circle cx="${bx+w}" cy="${ty+126}" r="7" fill="#d5dae0"/>`;
+ for(let i=0;i<10;i++){const X=bx+9+(i%5)*50,Y=ty+68-Math.floor(i/5)*54;
+  s+=R(X,Y,46,40,5,'none',o.missing&&i>=4?RED:'#aeb6c0',2,'stroke-dasharray="6 5"');
+  const k=i<4?seg(o.b1*4,i,i+1):seg((o.b2||0)*6,i-4,i-3);if(k>0)s+=box(X,Y,k,(1-k)*50)}
+ const n=Math.round((o.b1*4)+(o.b2||0)*6)*10;
+ s+=T(bx+150,ty+206,o.done?(o.ok?'100 ready. Order filled!':'40 ready. 60 short!'):n+' of 100 ready',o.done?32:28,o.done?(o.ok?GREEN:RED):INK,'middle',750);
+ return s}
+function head(list,t,right){let s='';for(const[a,b,m]of list){const o=Math.min(seg(t,a,a+.35),1-seg(t,b-.25,b));if(o>0)s+=G(o,T(40,72,m,44,INK,'start',800))}
+ return s+(right?R(930,28,230,60,30,'#fff',EDGE)+T(1045,69,right,30,INK,'middle',700,'style="font-variant-numeric:tabular-nums"'):'')}
+const FORK=18;
+function fork(t,D){
+ const P=D.shared,A=D.branches.pause,B=D.branches.continue;
+ let m=t<2.8?mix(0,58,clamp(t/2.8)):t<5.2?mix(58,75,clamp((t-2.8)/2)):t<10?75:mix(75,600,seg(t,10,12.4));
+ const common={t,b1:seg(t,1.3,2.5),steam:m<60,alarm:m>=71?1:0};
+ let s=bg()+head([[0,2.8,'A tank makes goods for one order'],[2.8,5.2,'Then the steam fails'],[5.2,7.4,'Freeze time. Copy everything.'],[7.4,10,'Same moment. Two choices.'],[10,12.4,'Let both worlds play out'],[12.4,14.4,'Test what each one made'],[14.4,18.3,'One choice saved the order']],t,'minute '+Math.round(m));
+ const k=seg(t,5.5,7);
+ const intro=1-seg(t,5,5.3);s+=G(intro,R(40,136,370,76,18,'#fff',EDGE)+T(64,187,'📋 Order: 100 units',32,INK,'start',700)+T(600,680,t<2.8?'Steam keeps the tank hot. Batch 1 is done.':'No steam. The tank goes cold and the alarm rings.',34,t<2.8?MUTE:RED,'middle',650));
+ if(k<=0)return s+world(250,{...common,temp:tempAt(P,m)});
+ const last=P[P.length-1],frozen=t<10,w=seg(t,7.4,8.2);
+ const mk=(b,ok,y,icon,label,sub,color)=>world(y,{...common,t:frozen?5.5:t,steam:false,alarm:t<10.4?1:0,split:seg(t,7,7.4),temp:tempAt([last,...b.points],m),who:t>7.35?w:0,icon,label,sub,color:t>7.4?color:'#9db7de',ok,lab:seg(t,12.4,13),purity:b.purity_L2.toFixed(1)+'%',b2:ok?seg(t,13.3,14.5):0,missing:!ok&&t>13.6,done:t>14.4});
+ s+=mk(B,false,mix(250,438,k),'🤷','Keep going','same feed',RED);
+ s+=mk(A,true,mix(250,118,k),'🖐️','Slow the feed','to 30%',GREEN);
+ if(t>5.2&&t<7.4){const f=Math.max(0,1-Math.abs(t-5.45)*5);s+=R(0,0,1200,760,0,'#fff','none',0,`opacity="${f*.75}"`)}
+ return s+R(0,0,1200,760,0,PAPER,'none',0,`opacity="${seg(t,17.6,18)}"`)}
+// One purchase, six stops, one loop.
+const LOOP=19.2,ST=[[190,220,'📉','Stock runs low'],[600,220,'🙋','Buyer asks'],[1010,220,'🔎','Code checks'],[1010,610,'🧑‍💼','Manager decides'],[600,610,'💾','Order is written'],[190,610,'🚚','Goods arrive']];
+function loop(t){
+ const D=3.2,i=Math.min(5,Math.floor(t/D)),u=(t-i*D)/D;
+ let s=bg()+T(40,72,'Follow one purchase through the company',44,INK,'start',800);
+ s+=`<rect x="190" y="200" width="820" height="390" rx="34" fill="none" stroke="#cfc8b8" stroke-width="7" stroke-dasharray="3 17" stroke-linecap="round"/>`;
+ ST.forEach(([x,y0,ic,l],j)=>{const y=y0-20,on=j==i,r=on?mix(54,64,seg(u,0,.12)):54;
+  s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${on?'#fff3d6':j<i?'#e6f4ea':'#fff'}" stroke="${on?AMBER:j<i?GREEN:EDGE}" stroke-width="${on?7:4}"/>`+T(x,y+21,ic,58,INK,'middle');
+  s+=R(x-142,y+68,284,44,22,PAPER)+T(x,y+100,(j+1)+'. '+l,30,on?INK:MUTE,'middle',on?800:600)});
+ // Travelling token between stops
+ if(u>.84){const k=seg(u,.84,1),a=ST[i],b=ST[(i+1)%6];s+=T(mix(a[0],b[0],k),mix(a[1]-20,b[1]-20,k)+16,'📄',46,INK,'middle')}
+ const o=Math.min(seg(u,.02,.12),1-seg(u,.86,.97)),L=300,C=600;
+ let c=R(L,338,600,178,20,CARD,AMBER,3);
+ if(i==0){const v=mix(1,.18,seg(u,.12,.5));c+=T(L+32,384,'Raw material on the shelf',30,INK,'start',700)+R(L+32,412,536,36,10,'#eef1f4')+R(L+32,412,536*v,36,10,v<.3?RED:GREEN)+`<path d="M${L+32+536*.3} 402v56" stroke="${INK}" stroke-width="4" stroke-dasharray="6 5"/>`+T(L+32,494,u>.45?'Below the reorder line':'Factory uses it up',28,u>.45?RED:MUTE,'start',700)}
+ if(i==1)c+=T(L+52,448,'🙋',72)+G(seg(u,.2,.32),R(L+150,372,420,108,20,'#e8f0fe')+T(L+175,417,'“We need more.',32,INK,'start',700)+T(L+175,460,'Here is the quote.”',32,INK,'start',700));
+ if(i==2)['Price matches the quote','Supplier is approved','Cost is within the limit'].forEach((x,j)=>c+=T(L+86,391+j*48,x,31,INK,'start',600)+G(seg(u,.18+j*.15,.28+j*.15),T(L+38,391+j*48,'✓',36,GREEN,'start',800)));
+ if(i==3){c+=T(C,386,'A rule or AI model picks one',29,MUTE,'middle',600);['Approve','Wait','Reject'].forEach((x,j)=>{const on=!j&&u>.42;c+=R(L+26+j*188,410,172,70,16,on?GREEN:'#f4f5f7',on?GREEN:EDGE,3)+T(L+112+j*188,456,x,30,on?'#fff':INK,'middle',750)})}
+ if(i==4)c+=R(L,338,600,46,0,'#2f3b4a','none',0,'style="clip-path:inset(0 round 18px 18px 0 0)"')+T(L+24,371,'ERPNext',27,'#fff','start',700)+T(L+32,434,'Purchase Order',34,INK,'start',750)+G(seg(u,.2,.3),T(L+32,488,'✓ Saved',30,GREEN,'start',750))+G(seg(u,.45,.55),T(L+190,488,'✓ Read back to be sure',30,GREEN,'start',750));
+ if(i==5){const k=seg(u,.35,.75);c+=T(mix(L+470,L+36,seg(u,.05,.4)),414,'🚚',68)+R(L+32,430,536,32,10,'#eef1f4')+R(L+32,430,536*mix(.18,.95,k),32,10,k>.2?GREEN:RED)+T(C+30,400,k>.6?'Shelf is full again':'Delivery arrives',30,INK,'middle',700)+T(L+32,500,'The clock moves on, and work continues',26,MUTE,'start',600)}
+ s+=G(o,c);
+ return s+R(0,0,1200,760,0,PAPER,'none',0,`opacity="${seg(t,18.95,19.2)}"`)}
+// Static map: people on top, real software under them, the shared clock below everything.
+function map(){
+ let s=bg()+T(40,72,'A company made of three layers',44,INK,'start',800);
+ const cols=[['🧑‍💼','Sales, finance','',''],['📦','Purchasing','',''],['🧪','Quality','QMS','tests, releases'],['📐','Engineering','InvenTree','designs'],['👷','Factory','Odoo','production'],['🛠️','Service','Gitea','tickets']];
+ const row=(y,h,f,l)=>R(40,y,1120,h,22,f)+T(64,y+42,l,30,INK,'start',750);
+ s+=row(112,200,'#fff3d6','👥  People decide what to do')+row(344,200,'#e3edfc','💻  Real software keeps the records')+row(576,144,'#dff0e3','⏱️  One clock moves everything');
+ cols.forEach(([ic,n,a,d],i)=>{const x=64+i*180;s+=T(x+86,226,ic,58,INK,'middle')+T(x+86,280,n,n.length>12?22:25,INK,'middle',700);
+  s+=`<path d="M${x+86} 300v34m-10-12l10 12l10-12M${x+76} 312l10-12l10 12" fill="none" stroke="#8c97a5" stroke-width="4"/>`;
+  if(i==0)s+=R(x,406,352,112,12,'#fff','#b9cbea',2)+R(x,406,352,24,0,'#46597a')+T(x+176,468,'ERPNext',29,INK,'middle',750)+T(x+176,501,'orders, stock, suppliers, cash',21,MUTE,'middle',600);if(i>1)s+=R(x,406,172,112,12,'#fff','#b9cbea',2)+R(x,406,172,24,0,'#46597a')+T(x+86,468,a,29,INK,'middle',750)+T(x+86,501,d,21,MUTE,'middle',600)});
+ s+=T(64,668,'📅 work shifts &#160; · &#160; 🧍 waiting in line &#160; · &#160; 🌡️ tanks and machines',29,INK,'start',600)+T(64,704,'Freeze it, copy it, and ask “what if?”',24,MUTE,'start',600);
+ return s}
+function draw(name,t){document.getElementById('s').innerHTML=name=='fork'?fork(t,DATA):name=='loop'?loop(t):map()}
+</script>

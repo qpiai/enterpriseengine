@@ -10,9 +10,12 @@
 
 [Quickstart](#quickstart) · [How it works](#how-it-works) · [Build your own](#build-your-own) · [Docs](docs) · [Status](#status-and-limits)
 
-<img src="docs/assets/fork.svg" alt="A heated tank is forked at its alarm. Slowing the feed releases the lot and fills the order. Changing nothing puts the lot on hold and leaves the order 60 units short." width="900">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/fork-still.png">
+  <img src="docs/assets/fork.gif" alt="A tank makes goods for an order of 100. Its steam fails. The engine copies the moment into two worlds. Slowing the feed passes the purity test and fills the order. Keeping the same feed fails the test and leaves the order 60 units short." width="900">
+</picture>
 
-<sub>Drawn from a real engine run with scripted operator actions. <a href="#fork-a-decision">Run it yourself</a>.</sub>
+<sub>Temperatures, purity and lot results come from a real engine run with scripted operator actions. Each box is 10 units. <a href="#fork-a-decision">Run it yourself</a>.</sub>
 
 </div>
 
@@ -77,13 +80,26 @@ To run Norvale on its real software, you need a Linux Docker host and locally bu
 
 ## How it works
 
-<p align="center"><img src="docs/assets/architecture.svg" alt="A shared clock opens cases. A role or rule decides. Authority checks run. Actions are written to ERPNext, QMS, InvenTree, Odoo, Gitea, mail and Matrix. Their records feed the lake and the next events." width="900"></p>
+<div align="center">
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/loop-still.png">
+  <img src="docs/assets/loop.gif" alt="One purchase in six steps: stock runs low, the buyer asks, code checks the facts, the manager decides, the order is written to ERPNext and read back, and the goods arrive." width="900">
+</picture>
+
+<sub>An illustration of the purchasing flow.</sub>
+
+</div>
 
 1. **The clock moves.** Shifts, queues and physical equipment advance on one timeline.
 2. **A record opens a case**, such as a failed inspection or a stock shortage.
 3. **Someone decides.** Code computes the facts. A rule handles routine work, and a role model handles judgment.
 4. **Authority is checked.** Approval limits, cited evidence, stock and timing can all block an action.
 5. **Real software changes.** The action is written through the application's own API, then read back.
+
+### The whole company
+
+<p align="center"><img src="docs/assets/company-map.png" alt="Three layers: people decide, real software keeps the records, and one clock moves everything. ERPNext holds sales, finance and purchasing, QMS holds quality, InvenTree holds designs, Odoo runs the factory and Gitea holds service tickets." width="900"></p>
 
 The fork copies engine and registered component state. It does not clone running business applications.
 
