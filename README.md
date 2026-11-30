@@ -1,4 +1,20 @@
+<div align="center">
+
 # EnterpriseEngine
+
+**Simulate a whole company on real business software. Fork it. See what a different decision would have done.**
+
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)
+![Engine 0.3.0](https://img.shields.io/badge/engine-0.3.0-76b900)
+![Offline tests: no API keys](https://img.shields.io/badge/offline_tests-no_API_keys-76b900)
+
+[Quickstart](#quickstart) · [How it works](#how-it-works) · [Build your own](#build-your-own) · [Docs](docs) · [Status](#status-and-limits)
+
+<img src="docs/assets/fork.svg" alt="A heated tank is forked at its alarm. Slowing the feed releases the lot and fills the order. Changing nothing puts the lot on hold and leaves the order 60 units short." width="900">
+
+<sub>Drawn from a real engine run with scripted operator actions. <a href="#fork-a-decision">Run it yourself</a>.</sub>
+
+</div>
 
 Company data is scattered across ERP, quality, engineering, factory, mail and chat systems, and real company data is rarely available to build against. EnterpriseEngine runs a simulated company through real business software, so the records it leaves behind are native, linked across systems and tied to the events that caused them. Its first company is **Norvale**, a small manufacturer that sells, buys, makes, inspects, ships and bills.
 
@@ -33,29 +49,43 @@ You need Python 3.11+ and [uv](https://docs.astral.sh/uv/). This part needs no D
 
    Both cases need the same person. B waits for A to finish. Times are minutes after midnight, so 540 is 09:00.
 
-3. Print the Norvale plan without starting anything:
+### Fork a decision
 
-   ```bash
-   uv run norvale-simulate --run runs/norvale --plan
-   ```
+This is the experiment in the animation above:
+
+```bash
+uv run python docs/examples/fork_tank.py
+```
+
+```text
+alarm at minute 71, detected and forked at 75
+{"action": "pause", "purity_L2": 97.461, "released": 100, "short": 0}
+{"action": "continue", "purity_L2": 94.4775, "released": 40, "short": 60}
+```
+
+Both branches copy the same clock, queue and plant state. One operator slows the feed and the order of 100 is filled. The other changes nothing: lot L2 misses its 96% purity limit, and 60 units are short.
+
+### Run Norvale
+
+Print the plan without starting anything:
+
+```bash
+uv run norvale-simulate --run runs/norvale --plan
+```
 
 To run Norvale on its real software, you need a Linux Docker host and locally built images. Follow [Generating a run](docs/GENERATING.md), then add `--offline` to use fixed decision rules with no model calls. Runs without `--offline` make **paid** model calls and have no built-in spending limit.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    C[Shared clock] --> T[Record opens a case]
-    T --> F[Facts and flags computed by code]
-    F --> D{Router}
-    D -->|policy or routine| R[Rules]
-    D -->|judgment| M[Role model]
-    R --> A[Authority checks]
-    M --> A
-    A --> W[Native write and readback]
-    W --> L[(Records and lake)]
-    W --> C
-```
+<p align="center"><img src="docs/assets/architecture.svg" alt="A shared clock opens cases. A role or rule decides. Authority checks run. Actions are written to ERPNext, QMS, InvenTree, Odoo, Gitea, mail and Matrix. Their records feed the lake and the next events." width="900"></p>
+
+1. **The clock moves.** Shifts, queues and physical equipment advance on one timeline.
+2. **A record opens a case**, such as a failed inspection or a stock shortage.
+3. **Someone decides.** Code computes the facts. A rule handles routine work, and a role model handles judgment.
+4. **Authority is checked.** Approval limits, cited evidence, stock and timing can all block an action.
+5. **Real software changes.** The action is written through the application's own API, then read back.
+
+The fork copies engine and registered component state. It does not clone running business applications.
 
 Norvale answers six questions, each with its own system:
 
@@ -67,6 +97,34 @@ Norvale answers six questions, each with its own system:
 | What happened on the factory floor? | Odoo (MES) |
 | Which service work is open? | Gitea |
 | Who told whom? | Mail and Matrix chat |
+
+## Build your own
+
+A company is a handler, its roles and its events. This is a complete program:
+
+```python
+from time import monotonic
+from enterpriseengine import Engine
+
+class QualityDesk:
+    config = {}
+
+    def handle(self, run, kind, payload):
+        result = "in range" if 5.0 <= payload["ph"] <= 6.0 else "out of range"
+        run.state.setdefault("inspections", {})[payload["lot"]] = [run.now, result]
+
+company = Engine("runs/quality", QualityDesk(), seed=42, native=None, providers=None, monotonic=monotonic)
+company.extend(
+    "opening",
+    roles={"analyst": {"shifts": [[540, 1020]], "staff": 1}},
+    events=[{"id": "sample-A", "kind": "inspect", "at": 525, "duration": 10, "role": "analyst",
+             "payload": {"lot": "A", "ph": 7.2}}],
+)
+company.run(until=600)
+print(company.state["inspections"])  # {'A': [550, 'out of range']}
+```
+
+The sample arrives at 08:45, waits for the analyst's 09:00 shift, and finishes at 09:10.
 
 ## Repository layout
 
@@ -91,7 +149,7 @@ Tests that need the frozen dataset are skipped here. Known behaviour gaps are ma
 
 ## Status and limits
 
-- Norvale has completed 14-day runs with fixed rules on earlier code. This exact version has not had a full-stack run.
+- Norvale has completed 14-day runs with fixed rules on earlier code; one verified run collected 2,826 records. This exact version has not had a full-stack run.
 - The quality, finance, planner and process-engineer roles are off by default (`NORVALE_BEHAVIOUR_ROLES=1`) and have not yet run in a full simulation. [Open findings](https://github.com/debsagar/enterpriseengine/issues/122) must be fixed before model-driven runs.
 - The bootstrap uses fixed development passwords. Never expose the stack to the internet.
 
