@@ -142,15 +142,28 @@ print(company.state["inspections"])  # {'A': [550, 'out of range']}
 
 The sample arrives at 08:45, waits for the analyst's 09:00 shift, and finishes at 09:10.
 
+## Zero-context demo suite
+
+Start with [`demo/README.md`](demo/README.md) for a self-contained offline walkthrough (no Docker, live services, or paid API calls):
+
+| Artifact | What it shows |
+| --- | --- |
+| [`demo/overview.html`](demo/overview.html) | 4-stage architecture, interactive A–L operating loop, and 3 design boundaries |
+| [`demo/data-viewer.html`](demo/data-viewer.html) | Two-dataset read-only viewer: frozen 120-day baseline (ERPNext, Gitea, Email) + Days 1–13 preview of the 8-app Delta lake stack |
+| [`demo/engine_ontology_and_apis.ipynb`](demo/engine_ontology_and_apis.ipynb) ([HTML](demo/engine_ontology_and_apis.html)) | All 12 registered component types, all 31 public `Engine` members, shift/obligation/observation demos, minute-by-minute counterfactual `Engine.fork()` with real-world implications, and Managed Services running on the same `Engine` |
+
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
 | [`packages/engine`](packages/engine/README.md) | Clock, event queue, SQLite checkpoints and forking. Knows nothing about any company |
 | [`packages/components`](packages/components/README.md) | Reusable parts, such as a heated tank and application clients |
-| [`packages/environments`](packages/environments/README.md) | Norvale: roles, rules, software integrations and lake |
-| `contracts` | Offline tests |
-| `docs` | [Architecture](docs/ARCHITECTURE.md), [roles and software](docs/roles-and-software.md), [behaviour](docs/BEHAVIOUR.md), [generating a run](docs/GENERATING.md) |
+| [`packages/environments`](packages/environments/README.md) | Norvale and Managed Services: roles, rules, software integrations and lake |
+| [`demo`](demo/README.md) | Offline zero-context demo suite (overview, 2-dataset viewer, Engine ontology notebook) |
+| [`contracts`](contracts/README.md) | Cross-package contract and offline E2E lifecycle tests ([`test_e2e_enterprise_lifecycle.py`](contracts/test_e2e_enterprise_lifecycle.py)) |
+| [`docs`](docs/README.md) | [Architecture](docs/ARCHITECTURE.md), [roles and software](docs/roles-and-software.md), [behaviour](docs/BEHAVIOUR.md), [generating a run](docs/GENERATING.md) |
+| [`scripts`](scripts/README.md) | Offline checks, figure generation, and run utilities |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | PR workflow, A–L change contract, and testing standards (avoiding AI test anti-patterns) |
 
 ## Tests
 
@@ -171,4 +184,4 @@ Tests that need the frozen dataset are skipped here. Known behaviour gaps are ma
 
 ## Development
 
-This is a minimal snapshot of [`debsagar/enterpriseengine`](https://github.com/debsagar/enterpriseengine) at `dev` commit `eeb2ed8`, without the dataset, notebooks and maintainer tooling. Development happens there; send changes and issues to that repository.
+This is a minimal snapshot of [`debsagar/enterpriseengine`](https://github.com/debsagar/enterpriseengine) synced with `dev` commit `6a2f01e` (PR #123) plus the zero-context demo suite, `CONTRIBUTING.md`, directory READMEs, and offline E2E lifecycle tests (PR #125). Development happens there; see [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening changes.
