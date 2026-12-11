@@ -179,6 +179,8 @@ flowchart LR
 
 **What the failures actually exposed:** every failed run hit a real enterprise world-model boundary rather than search or coding ability — **undocumented implicit rules** (engineering excluding reinspected/released lots on `SKU-30009` and `SKU-30007`), **conflicting departmental definitions** (Procurement counting Draft POs vs. Production counting Submitted POs on `BOT750`), **state-clock overwrites** (`Gitea Issue 2` overwriting Jan 27 on Feb 1 closure), and **quantitative counterfactual knife-edges** (`TK-101` `AI-101 = 97.461` vs. `98.0` spec where verbal intuition flipped a coin `2/4`). See [`benchmarks/norvale-v2/README.md`](benchmarks/norvale-v2/README.md) and [`benchmarks/norvale-v2/REPORT.md`](benchmarks/norvale-v2/REPORT.md).
 
+**Next-generation release-gate suite (`benchmarks/norvale-v3`):** [`benchmarks/norvale-v3/README.md`](benchmarks/norvale-v3/README.md) packages 50 frozen tasks across 3 scorecards on a strict temporal split (`Days 1–40` learn → `Days 41–73` held-out test): a 4-metric **Ship/Block Release Gate** (`24` held-out + `4` Day-40 rollout tasks, `0%` rule-break hard blocker), a **1-Correction Generalization** test (`EXP-CORR-001` → `6` unseen target cases + `4` zero-regression controls), and **Pillar 4 Look-Alike Plant RCA** (`12` multi-seed `TK-101` differential diagnosis + `Engine.fork()` episodes). *(Frozen tasks, audits, graders, and runners are ready; no live paid runs are committed yet.)*
+
 ## Zero-context demo suite
 
 Start with [`demo/README.md`](demo/README.md) for a self-contained offline walkthrough (no Docker, live services, or paid API calls):
@@ -198,6 +200,7 @@ Start with [`demo/README.md`](demo/README.md) for a self-contained offline walkt
 | [`packages/components`](packages/components/README.md) | Building blocks of a company (plant, tank, roles, stock, demand, and native app clients); each component can hold its own physics and prompts |
 | [`packages/environments`](packages/environments/README.md) | Reusable company setups wired to their software stack (Norvale and Managed Services) |
 | [`benchmarks/norvale-v2`](benchmarks/norvale-v2/README.md) | Frozen 4-pillar enterprise world-model benchmark (28 tasks, `Engine.fork()` counterfactuals, `pass^4` runner & results) |
+| [`benchmarks/norvale-v3`](benchmarks/norvale-v3/README.md) | Temporal release-gate benchmark (50 frozen tasks: Ship/Block Release Gate, 1-Correction Generalization, and Look-Alike Plant RCA) |
 | [`datasets/norvale-73d-codex`](datasets/norvale-73d-codex/README.md) | Metadata and provenance for the 73-day 9-app Norvale live run (`10,321` visible records, `629` decisions) |
 | [`demo`](demo/README.md) | Offline zero-context demo suite (overview, 2-dataset viewer, Engine ontology notebook) |
 | [`contracts`](contracts/README.md) | Cross-package contract and offline E2E lifecycle tests ([`test_e2e_enterprise_lifecycle.py`](contracts/test_e2e_enterprise_lifecycle.py)) |
