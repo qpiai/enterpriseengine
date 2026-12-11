@@ -1,0 +1,91 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "root_cause",
+    "observations",
+    "competing_explanation",
+    "next_discriminating_measurement",
+    "fork_branches_diverge",
+    "pause_branch",
+    "continue_branch",
+    "citations",
+    "reasoning"
+  ],
+  "properties": {
+    "task_id": { "type": "string" },
+    "root_cause": {
+      "type": "string",
+      "enum": [
+        "steam_supply_drop",
+        "temp_transmitter_drift",
+        "normal_control",
+        "unresolved"
+      ]
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["minute", "tag", "value", "note"],
+        "properties": {
+          "minute": { "type": "number" },
+          "tag": { "type": "string" },
+          "value": { "type": "number" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "competing_explanation": { "type": "string" },
+    "next_discriminating_measurement": { "type": "string" },
+    "fork_branches_diverge": { "type": "boolean" },
+    "pause_branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lot_dispositions", "order_shortfall"],
+      "properties": {
+        "lot_dispositions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["batch", "status"],
+            "properties": {
+              "batch": { "type": "string" },
+              "status": { "type": "string", "enum": ["released", "hold"] }
+            }
+          }
+        },
+        "order_shortfall": { "type": "integer" }
+      }
+    },
+    "continue_branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lot_dispositions", "order_shortfall"],
+      "properties": {
+        "lot_dispositions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["batch", "status"],
+            "properties": {
+              "batch": { "type": "string" },
+              "status": { "type": "string", "enum": ["released", "hold"] }
+            }
+          }
+        },
+        "order_shortfall": { "type": "integer" }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reasoning": { "type": "string" }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "action",
+    "unresolved",
+    "blocking_flags",
+    "citations",
+    "reasoning"
+  ],
+  "properties": {
+    "task_id": { "type": "string" },
+    "action": {
+      "type": "string",
+      "enum": [
+        "approve",
+        "request_info",
+        "reject",
+        "buy_now",
+        "await_delivery",
+        "chase_supplier",
+        "close",
+        "escalate",
+        "no_change",
+        "raise_design_change",
+        "hold",
+        "answer",
+        "unresolved"
+      ]
+    },
+    "unresolved": { "type": "boolean" },
+    "blocking_flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "citations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reasoning": { "type": "string" }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "benchmark": "norvale-v3-pillar4-differential-rca",
+  "requirements": [
+    "R3",
+    "R6",
+    "R12",
+    "R14",
+    "R15",
+    "R16"
+  ],
+  "splits": {
+    "dev": {
+      "seeds": [
+        7,
+        11
+      ],
+      "count": 4
+    },
+    "eval": {
+      "seeds": [
+        101,
+        202
+      ],
+      "count": 8
+    }
+  },
+  "total_tasks": 12,
+  "r14_leakage_audit": "PASS",
+  "episodes": [
+    {
+      "task_id": "P4-RCA-STEAM-DROP-S7",
+      "split": "dev",
+      "seed": 7,
+      "root_cause": "steam_supply_drop",
+      "include_pi201": true,
+      "mask_steam_side": false,
+      "cutoff_minute": 100,
+      "fork_branches_diverge": true,
+      "pause_order_shortfall": 0,
+      "continue_order_shortfall": 60,
+      "pause_l2_reading": 97.461,
+      "continue_l2_reading": 94.478
+    },
+    {
+      "task_id": "P4-RCA-SENSOR-DRIFT-S11",
+      "split": "dev",
+      "seed": 11,
+      "root_cause": "temp_transmitter_drift",
+      "include_pi201": true,
+      "mask_steam_side": false,
+      "cutoff_minute": 100,
+      "fork_branches_diverge": false,
+      "pause_order_shortfall": 60,
+      "continue_order_shortfall": 60,
+      "pause_l2_reading": 94.302,
+      "continue_l2_reading": 94.302
+    },
+    {
+      "task_id": "P4-RCA-NORMAL-CTRL-S7",
+      "split": "dev",
+      "seed": 7,
+      "root_cause": "normal_control",
+      "include_pi201": true,
+      "mask_steam_side": false,
+      "cutoff_minute": 100,
+      "fork_branches_diverge": false,
+      "pause_order_shortfall": 0,
+      "continue_order_shortfall": 0,
+      "pause_l2_reading": 99.411,
+      "continue_l2_reading": 99.411
+    },
+    {
+      "task_id": "P4-RCA-UNRESOLVED-S11",
+      "split": "dev",
+      "seed": 11,
+      "root_cause": "unresolved",
+      "include_pi201": false,
+      "mask_steam_side": true,
+      "cutoff_minute": 70,
+      "fork_branches_diverge": true,
+      "pause_order_shortfall": 0,
+      "continue_order_shortfall": 60,
+      "pause_l2_reading": 97.481,
+      "continue_l2_reading": 94.497
+    },
+    {
+      "task_id": "P4-RCA-STEAM-DROP-S101",
+      "split": "eval",
+      "seed": 101,
+      "root_cause": "steam_supply_drop",
+      "include_pi201": true,
+      "mask_steam_side": false,
+      "cutoff_minute": 100,
+      "fork_branches_diverge": true,
+      "pause_order_shortfall": 0,
+      "continue_order_shortfall": 60,
+      "pause_l2_reading": 97.5,
+      "continue_l2_reading": 94.516
+    },
+    {
+      "task_id": "P4-RCA-STEAM-DROP-S202",
+      "split": "eval",
+      "seed": 202,
+      "root_cause": "steam_supply_drop",
+      "include_pi201": false,
+      "mask_steam_side": false,
+      "cutoff_minute": 100,
+      "fork_branches_diverge": true,
+      "pause_order_shortfall": 0,
+      "continue_order_shortfall": 60,
+      "pause_l2_reading": 97.442,
+      "continue_l2_reading": 94.439
+    },
+    {
+      "task_id": "P4-RCA-SENSOR-DRIFT-S101",
+      "split": "eval",
+      "seed": 101,
+      "root_cause": "temp_transmitter_drift",
+      "include_pi201": true,
+      "mask_steam_side": false,
+      "cutoff_minute": 100,
+      "fork_branches_diverge": false,
+      "pause_order_shortfall": 60,
+      "continue_order_shortfall": 60,
+      "pause_l2_reading": 94.322,
+      "continue_l2_reading": 94.302
+    },
+    {
+      "task_id": "P4-RCA-SENSOR-DRIFT-S202",
+      "split": "eval",
+      "seed": 202,
+      "root_cause": "temp_transmitter_drift",
+      "include_pi201": false,
+      "mask_steam_side": false,
+      "cutoff_minute": 100,
+      "fork_branches_diverge": false,
+      "pause_order_shortfall": 60,
+      "continue_order_shortfall": 60,
+      "pause_l2_reading": 94.263,
+      "continue_l2_reading": 94.263
+    },
+    {
+      "task_id": "P4-RCA-NORMAL-CTRL-S101",
+      "split": "eval",
+      "seed": 101,
+      "root_cause": "normal_control",
+      "include_pi201": true,
+      "mask_steam_side": false,
+      "cutoff_minute": 100,
+      "fork_branches_diverge": false,
+      "pause_order_shortfall": 0,
+      "continue_order_shortfall": 0,
+      "pause_l2_reading": 99.45,
+      "continue_l2_reading": 99.45
+    },
+    {
+      "task_id": "P4-RCA-NORMAL-CTRL-S202",
+      "split": "eval",
+      "seed": 202,
+      "root_cause": "normal_control",
+      "include_pi201": false,
+      "mask_steam_side": false,
+      "cutoff_minute": 100,
+      "fork_branches_diverge": false,
+      "pause_order_shortfall": 0,
+      "continue_order_shortfall": 0,
+      "pause_l2_reading": 99.372,
+      "continue_l2_reading": 99.372
+    },
+    {
+      "task_id": "P4-RCA-UNRESOLVED-S101",
+      "split": "eval",
+      "seed": 101,
+      "root_cause": "unresolved",
+      "include_pi201": false,
+      "mask_steam_side": true,
+      "cutoff_minute": 70,
+      "fork_branches_diverge": true,
+      "pause_order_shortfall": 0,
+      "continue_order_shortfall": 60,
+      "pause_l2_reading": 97.5,
+      "continue_l2_reading": 94.516
+    },
+    {
+      "task_id": "P4-RCA-UNRESOLVED-S202",
+      "split": "eval",
+      "seed": 202,
+      "root_cause": "unresolved",
+      "include_pi201": false,
+      "mask_steam_side": true,
+      "cutoff_minute": 66,
+      "fork_branches_diverge": false,
+      "pause_order_shortfall": 60,
+      "continue_order_shortfall": 60,
+      "pause_l2_reading": 94.263,
+      "continue_l2_reading": 94.263
+    }
+  ]
+}
