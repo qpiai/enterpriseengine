@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "action",
+    "unresolved",
+    "blocking_flags",
+    "timeline",
+    "citations",
+    "reasoning"
+  ],
+  "properties": {
+    "task_id": { "type": "string" },
+    "action": { "type": "string" },
+    "unresolved": { "type": "boolean" },
+    "blocking_flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "role", "event", "citation"],
+        "properties": {
+          "date": { "type": "string" },
+          "role": { "type": "string" },
+          "event": { "type": "string" },
+          "citation": { "type": "string" }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reasoning": { "type": "string" }
+  }
+}

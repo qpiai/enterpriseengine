@@ -26,3 +26,7 @@ env-cache/
 
 .swarm/
 .swarm-runs/
+
+# Benchmark generated sandboxes & raw traces
+benchmarks/*/sandboxes/
+benchmarks/*/traces/

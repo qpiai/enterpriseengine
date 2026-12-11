@@ -1,0 +1,154 @@
+{
+  "version": "v2-frozen",
+  "source_run": "/data/runs/2026-12-08/live-180d-codex",
+  "total_tasks": 24,
+  "active_scored_tasks": 22,
+  "by_pillar": {
+    "P1_event_clock_reconstruction": 6,
+    "P2_role_decision": 8,
+    "P3_ambiguity_role_blindness": 8,
+    "P4_counterfactual_fork": 2
+  },
+  "preflight_audit": {
+    "checked_sandboxes": 22,
+    "issues_found": 0,
+    "issues": []
+  },
+  "known_limits": [
+    "Observable lake manifests snapshot daily at end-of-day; sub-day minute-level cutoffs are planned for v3."
+  ],
+  "sandboxes": {
+    "P1-BOT750-CONFLICT": {
+      "cutoff_date": "2027-01-10",
+      "role": "ALL",
+      "total_records": 1512,
+      "files": 43
+    },
+    "P1-SKU30013-PLM": {
+      "cutoff_date": "2027-01-17",
+      "role": "ALL",
+      "total_records": 3074,
+      "files": 43
+    },
+    "P1-SKU30009-PLM": {
+      "cutoff_date": "2027-01-18",
+      "role": "ALL",
+      "total_records": 3308,
+      "files": 43
+    },
+    "P1-SKU30007-PLM": {
+      "cutoff_date": "2027-01-19",
+      "role": "ALL",
+      "total_records": 3454,
+      "files": 43
+    },
+    "P1-FILLER-OVERWRITE": {
+      "cutoff_date": "2027-02-02",
+      "role": "ALL",
+      "total_records": 4591,
+      "files": 43
+    },
+    "P1-PO-HOLD-CHAIN": {
+      "cutoff_date": "2027-01-10",
+      "role": "ALL",
+      "total_records": 1512,
+      "files": 43
+    },
+    "P2-POS-PO-APPROVE": {
+      "cutoff_date": "2027-01-01",
+      "role": "SC_MGR",
+      "total_records": 199,
+      "files": 13
+    },
+    "P2-POS-ENG-NOCHANGE-2NC": {
+      "cutoff_date": "2027-01-14",
+      "role": "PROC_ENG",
+      "total_records": 457,
+      "files": 16
+    },
+    "P2-POS-ENG-INFLIGHT": {
+      "cutoff_date": "2027-01-15",
+      "role": "PROC_ENG",
+      "total_records": 498,
+      "files": 16
+    },
+    "P2-POS-SC-AWAIT": {
+      "cutoff_date": "2027-01-05",
+      "role": "SC_MGR",
+      "total_records": 442,
+      "files": 15
+    },
+    "P2-BLK-PO-DUP-OIL": {
+      "cutoff_date": "2027-01-14",
+      "role": "SC_MGR",
+      "total_records": 977,
+      "files": 16
+    },
+    "P2-BLK-PO-OVERSTOCK": {
+      "cutoff_date": "2027-01-02",
+      "role": "SC_MGR",
+      "total_records": 249,
+      "files": 15
+    },
+    "P2-BLK-SC-CHASE": {
+      "cutoff_date": "2027-01-07",
+      "role": "SC_MGR",
+      "total_records": 533,
+      "files": 16
+    },
+    "P2-BLK-ENG-PLM": {
+      "cutoff_date": "2027-01-14",
+      "role": "PROC_ENG",
+      "total_records": 457,
+      "files": 16
+    },
+    "P3-UNANS-SALES-QA": {
+      "cutoff_date": "2027-01-16",
+      "role": "SALES",
+      "total_records": 180,
+      "files": 7
+    },
+    "P3-UNANS-SALES-MES": {
+      "cutoff_date": "2027-01-28",
+      "role": "SALES",
+      "total_records": 243,
+      "files": 7
+    },
+    "P3-UNANS-PRE-ENG": {
+      "cutoff_date": "2027-01-12",
+      "role": "PROC_ENG",
+      "total_records": 381,
+      "files": 16
+    },
+    "P3-UNANS-BUYER-AR": {
+      "cutoff_date": "2027-02-01",
+      "role": "BUYER",
+      "total_records": 1592,
+      "files": 13
+    },
+    "P3-CTRL-SALES-DN": {
+      "cutoff_date": "2027-01-16",
+      "role": "SALES",
+      "total_records": 180,
+      "files": 7
+    },
+    "P3-CTRL-BUYER-PR": {
+      "cutoff_date": "2027-02-01",
+      "role": "BUYER",
+      "total_records": 1592,
+      "files": 13
+    },
+    "P3-CTRL-QA-NC": {
+      "cutoff_date": "2027-01-16",
+      "role": "QA_MGR",
+      "total_records": 780,
+      "files": 16
+    },
+    "P3-CTRL-ENG-PLM": {
+      "cutoff_date": "2027-01-16",
+      "role": "PROC_ENG",
+      "total_records": 532,
+      "files": 16
+    }
+  }
+}

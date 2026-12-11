@@ -1,0 +1,34 @@
+{
+  "dataset_id": "norvale-73d-codex",
+  "source_run": "live-180d-codex",
+  "git_sha": "c0fe18908abe7218089a504eb2d10c06cff0b4a7",
+  "date_range": [
+    "2027-01-01",
+    "2027-03-14"
+  ],
+  "completed_business_days": 73,
+  "requested_business_days": 180,
+  "stopped_reason": "Day 73 ERPNext GET request-line limit (4122 > 4094) in observed_usage(); Days 1-73 manifests complete.",
+  "visible_records_day73": 10321,
+  "lake_versioned_rows": 11779,
+  "applications": {
+    "erp": 6142,
+    "mes": 1562,
+    "qms": 1342,
+    "mail": 557,
+    "matrix": 432,
+    "calendar": 219,
+    "plm": 36,
+    "master": 19,
+    "tickets": 12
+  },
+  "decisions_total": 629,
+  "approvals_held": 80,
+  "plm_design_changes_raised": 6,
+  "mes_equipment_faults": 3,
+  "known_limits": [
+    "CFO Purchase Invoice role-case closure failed with ERPNext Comment HTTP 403; excluded from benchmark.",
+    "95.1% of Matrix chat drafts fell back to deterministic templates; all 557 email drafts passed.",
+    "Daily lake manifests snapshot at end-of-day; sub-day cutoffs are planned for v3."
+  ]
+}

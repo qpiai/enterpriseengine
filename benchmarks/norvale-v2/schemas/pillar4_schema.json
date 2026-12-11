@@ -1,0 +1,80 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "branches_diverge",
+    "pause",
+    "continue",
+    "reasoning"
+  ],
+  "properties": {
+    "task_id": { "type": "string" },
+    "branches_diverge": { "type": "boolean" },
+    "pause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lots", "order_shortfall", "total_supply"],
+      "properties": {
+        "lots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["batch", "status"],
+            "properties": {
+              "batch": { "type": "string" },
+              "status": { "type": "string", "enum": ["released", "hold"] }
+            }
+          }
+        },
+        "order_shortfall": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["order_id", "shortfall"],
+            "properties": {
+              "order_id": { "type": "string" },
+              "shortfall": { "type": "integer" }
+            }
+          }
+        },
+        "total_supply": { "type": "integer" }
+      }
+    },
+    "continue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lots", "order_shortfall", "total_supply"],
+      "properties": {
+        "lots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["batch", "status"],
+            "properties": {
+              "batch": { "type": "string" },
+              "status": { "type": "string", "enum": ["released", "hold"] }
+            }
+          }
+        },
+        "order_shortfall": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["order_id", "shortfall"],
+            "properties": {
+              "order_id": { "type": "string" },
+              "shortfall": { "type": "integer" }
+            }
+          }
+        },
+        "total_supply": { "type": "integer" }
+      }
+    },
+    "reasoning": { "type": "string" }
+  }
+}

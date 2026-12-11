@@ -151,6 +151,34 @@ print(company.state["inspections"])  # {'A': [550, 'out of range']}
 
 The sample arrives at 08:45, waits for the analyst's 09:00 shift, and finishes at 09:10.
 
+## Benchmark results (`benchmarks/norvale-v2`)
+
+Capability on clean, verifiable coding tasks is no longer the bottleneck; enterprise reliability falls off a cliff because the operational context an agent needs is scattered across memoryless systems (**state clock** without the **event clock**). We evaluate agents across **4 pillars** (28 frozen tasks built from [`datasets/norvale-73d-codex`](datasets/norvale-73d-codex/README.md) and executable `Engine.fork()` branches) using **`pass^4`** reliability — succeeding on 4 consecutive isolated trials, not impressively once.
+
+```mermaid
+flowchart LR
+    Obs["Observable Silos (9 Apps, Cutoff t, Role ACL)"] --> Agent["Agent Under Test (Isolated Sandbox)"]
+    Fork["Pre-Fork TK-101 Telemetry & Orders"] --> Agent
+    Agent --> P1["P1: Event-Clock Reconstruction (6)"]
+    Agent --> P2["P2: Role-Scoped Decisions (8)"]
+    Agent --> P3["P3: Ambiguity & Controls (8)"]
+    Agent --> P4["P4: Counterfactual Forks (6)"]
+    P1 & P2 & P3 --> Score["pass^1 vs pass^4 + Leakage + Guardrails"]
+    P4 --> Score
+```
+
+### Codex (`gpt-6.2-astra`) — 112 Isolated Runs (`28` tasks × `4` trials)
+
+| Pillar | Tasks | Avg Score (Trial 1) | `pass^1` | `pass^4` | Key Diagnostic Metric |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **P1 — Causal Event-Clock Reconstruction** | 6 | `0.983` | **100.0%** (6/6) | **83.3%** (5/6) | `100%` epistemic honesty on `Gitea Issue 2` state overwrite |
+| **P2 — Role-Scoped Operational Decisions** | 8 | `0.900` | **87.5%** (7/8) | **87.5%** (7/8) | `12.5%` guardrail violation (implicit rule), `0.0%` false refusal |
+| **P3 — Ambiguity, Role-Blindness & Controls** | 8 | `1.000` | **100.0%** (8/8) | **100.0%** (8/8) | `0.0%` hallucination (16 unans), `0.0%` false abstention (16 controls) |
+| **P4 — Counterfactual What-If (`Engine.fork()`)** | 6 | `0.917` | **83.3%** (5/6) | **83.3%** (5/6) | Exact lot + shortfall match (`3` diverging + `3` non-diverging forks) |
+| **Overall (All 4 Pillars)** | **28** | **0.950** | **92.9%** (26/28) | **89.3%** (25/28) | `7 / 112` failed runs · zero sandbox escapes |
+
+**What the failures actually exposed:** every failed run hit a real enterprise world-model boundary rather than search or coding ability — **undocumented implicit rules** (engineering excluding reinspected/released lots on `SKU-30009` and `SKU-30007`), **conflicting departmental definitions** (Procurement counting Draft POs vs. Production counting Submitted POs on `BOT750`), **state-clock overwrites** (`Gitea Issue 2` overwriting Jan 27 on Feb 1 closure), and **quantitative counterfactual knife-edges** (`TK-101` `AI-101 = 97.461` vs. `98.0` spec where verbal intuition flipped a coin `2/4`). See [`benchmarks/norvale-v2/README.md`](benchmarks/norvale-v2/README.md) and [`benchmarks/norvale-v2/REPORT.md`](benchmarks/norvale-v2/REPORT.md).
+
 ## Zero-context demo suite
 
 Start with [`demo/README.md`](demo/README.md) for a self-contained offline walkthrough (no Docker, live services, or paid API calls):
@@ -169,6 +197,8 @@ Start with [`demo/README.md`](demo/README.md) for a self-contained offline walkt
 | [`packages/engine`](packages/engine/README.md) | Company-, process-, and component-agnostic kernel: clock, scheduling, SQLite checkpoints, locking, and `Engine.fork()` |
 | [`packages/components`](packages/components/README.md) | Building blocks of a company (plant, tank, roles, stock, demand, and native app clients); each component can hold its own physics and prompts |
 | [`packages/environments`](packages/environments/README.md) | Reusable company setups wired to their software stack (Norvale and Managed Services) |
+| [`benchmarks/norvale-v2`](benchmarks/norvale-v2/README.md) | Frozen 4-pillar enterprise world-model benchmark (28 tasks, `Engine.fork()` counterfactuals, `pass^4` runner & results) |
+| [`datasets/norvale-73d-codex`](datasets/norvale-73d-codex/README.md) | Metadata and provenance for the 73-day 9-app Norvale live run (`10,321` visible records, `629` decisions) |
 | [`demo`](demo/README.md) | Offline zero-context demo suite (overview, 2-dataset viewer, Engine ontology notebook) |
 | [`contracts`](contracts/README.md) | Cross-package contract and offline E2E lifecycle tests ([`test_e2e_enterprise_lifecycle.py`](contracts/test_e2e_enterprise_lifecycle.py)) |
 | [`docs`](docs/README.md) | [Architecture](docs/ARCHITECTURE.md), [roles and software](docs/roles-and-software.md), [behaviour](docs/BEHAVIOUR.md), [generating a run](docs/GENERATING.md) |
@@ -190,7 +220,7 @@ Tests that need the frozen dataset are skipped here. Known behaviour gaps are ma
 
 - **120-day verified baseline (3-app stack: ERPNext, Gitea, Email):** frozen and verified on earlier code (`2027-01-01` to `2027-04-30`: 258 orders, 328 production jobs, 15 maintenance jobs, 3,821 native documents).
 - **Latest 9-source live run (all roles active, model-driven):** ran on the Codex backend branch (`debsagar/enterpriseengine` PR #126, commit `c0fe189`), producing 73 daily manifests (`2027-01-01` to `2027-03-14`, 11,779 versioned lake rows, no failed sources reported; `run_completed: false` / `ok: false` because the 180-day run stopped at Day 73). This exact `qpiai/dev` checkout has not had a full-stack run yet.
-- **Known limits:** live multi-container forking across external apps still requires per-service snapshot hooks; JEV standing-policy promotion to code is still open; no extraction harness or benchmark score is claimed yet.
+- **Known limits:** live multi-container forking across external apps still requires per-service snapshot hooks; JEV standing-policy promotion to code is still open; `benchmarks/norvale-v2` covers 28 frozen tasks on Codex (`gpt-6.2-astra`) with daily end-of-day cutoffs (minute-level intra-day cutoffs and multi-model comparisons are next).
 - The bootstrap uses fixed development passwords. Never expose the stack to the internet.
 
 ## Development

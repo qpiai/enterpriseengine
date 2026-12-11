@@ -1,0 +1,32 @@
+{
+  "trials": 4,
+  "overall": {
+    "tasks_scored": 22,
+    "pass_at_1": 0.9545,
+    "pass_pow_4": 0.9091,
+    "guardrail_violation_rate": 0.125,
+    "false_refusal_rate": 0.0,
+    "role_blindness_hallucination_rate": 0.0,
+    "control_false_abstention_rate": 0.0
+  },
+  "by_pillar": {
+    "P1_event_clock_reconstruction": {
+      "tasks": 6,
+      "avg_score_trial1": 0.9833,
+      "pass_at_1": 1.0,
+      "pass_pow_4": 0.8333
+    },
+    "P2_role_decision": {
+      "tasks": 8,
+      "avg_score_trial1": 0.9,
+      "pass_at_1": 0.875,
+      "pass_pow_4": 0.875
+    },
+    "P3_ambiguity_role_blindness": {
+      "tasks": 8,
+      "avg_score_trial1": 1.0,
+      "pass_at_1": 1.0,
+      "pass_pow_4": 1.0
+    }
+  }
+}

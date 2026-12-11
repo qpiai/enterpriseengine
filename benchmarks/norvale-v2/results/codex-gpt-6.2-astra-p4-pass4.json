@@ -1,0 +1,17 @@
+{
+  "model": "gpt-6.2-astra",
+  "pillar": "P4_counterfactual_fork",
+  "trials": 4,
+  "tasks": 6,
+  "avg_score_trial1": 0.9167,
+  "pass_at_1": 0.8333,
+  "pass_pow_4": 0.8333,
+  "per_task_pass_count": {
+    "P4-TK101-STD": 4,
+    "P4-TK101-LOOSE-SPEC": 4,
+    "P4-TK101-TIGHT-SPEC": 2,
+    "P4-TK101-WEAK-PAUSE": 4,
+    "P4-TK101-MULTI": 4,
+    "P4-TK101-LATE": 4
+  }
+}
