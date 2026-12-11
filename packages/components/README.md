@@ -19,7 +19,7 @@
 
 </div>
 
-A company is made of parts: a tank that cools, demand that rises, a warehouse that holds stock. This package holds those parts, so each company does not have to write them again.
+`components` are the building blocks of a company: a plant, a role, a shopfloor, and so on. Each component can hold its own physics and prompts, so you can mutate a policy, swap a stack, or build a different type of business without touching the engine.
 
 It enables developers to:
 

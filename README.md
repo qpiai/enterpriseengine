@@ -2,7 +2,7 @@
 
 # EnterpriseEngine
 
-**Simulate a whole company on real business software. Fork it. See what a different decision would have done.**
+**Simulate a whole company on real open-source business software. Advance to a decision point, fork it, and see what a different decision would have done.**
 
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)
 ![Engine 0.3.0](https://img.shields.io/badge/engine-0.3.0-76b900)
@@ -19,15 +19,15 @@
 
 </div>
 
-Company data is scattered across ERP, quality, engineering, factory, mail and chat systems, and real company data is rarely available to build against. EnterpriseEngine runs a simulated company through real business software, so the records it leaves behind are native, linked across systems and tied to the events that caused them. Its first company is **Norvale**, a small manufacturer that sells, buys, makes, inspects, ships and bills.
+Enterprise systems were never designed to store the reasoning behind state changes; they are designed to store only the current state (the **state clock**), not the **event clock** (what happened, in what order, and why). Instead of hand-coding toy schemas and mock tools, EnterpriseEngine hosts real open-source business applications and exposes their APIs to agents. The software handles how records are structured, validated, and stored across silos, while we model the enterprise behaviour on top. Its first company is **Norvale**, a small manufacturer that sells, buys, makes, inspects, ships, and bills.
 
 It enables developers to:
 
-- **Simulate:** move a whole company forward on one shared clock, with shifts, queues and physical equipment.
-- **Decide:** open cases for employee roles, with code-computed facts, a closed list of actions and authority checks.
-- **Record:** write each action to the native application and read it back.
-- **Fork:** copy the engine's timeline and registered component state at an event, and compare different decisions from the same history.
-- **Export:** collect records into a Delta lake with source identities and versions.
+- **Simulate:** keep the kernel company-, process-, and component-agnostic on one clean clock, with scheduling, checkpoints, and locking.
+- **Decide:** split work across physics, routine policy in code, and JEV-routed LLM judgment with role-scoped evidence and authority checks.
+- **Record:** write actions through the application's native API and read them back before sending linked emails or chat messages.
+- **Fork:** advance to a decision point, commit, and call `Engine.fork()` to copy the state, change one policy or decision, and let both timelines diverge (if external apps are attached, `fork()` locks the run and requires a snapshot hook at that boundary).
+- **Separate truth from observation:** export daily app snapshots plus raw emails, chat, and tickets into `observable/` with nothing pre-joined, while keeping `private/` and `trace.jsonl` behind the wall for blind grading and forking.
 
 ## Quickstart
 
@@ -91,28 +91,37 @@ To run Norvale on its real software, you need a Linux Docker host and locally bu
 
 </div>
 
-1. **The clock moves.** Shifts, queues and physical equipment advance on one timeline.
-2. **A record opens a case**, such as a failed inspection or a stock shortage.
-3. **Someone decides.** Code computes the facts. A rule handles routine work, and a role model handles judgment.
-4. **Authority is checked.** Approval limits, cited evidence, stock and timing can all block an action.
-5. **Real software changes.** The action is written through the application's own API, then read back.
+Real enterprises do not run on pure judgment. Some behaviour is physics (stock runs out, machines wear down, shipments take days), most of it is routine procedure covered by policy, and only a slice actually needs judgment.
+
+1. **The clock moves.** Shifts, queues, and physical equipment advance on one timeline.
+2. **A record opens a case**, such as a draft purchase order, a failed inspection, or a stock shortage.
+3. **Code checks the facts first.** Role evidence is scoped to what that employee can see as of that date (hidden supply regimes and future schedules stay private; some reads use the role's own account while others do not yet).
+4. **Policy or JEV decides.** If a standing policy covers it, code handles it. Otherwise JEV routes it: routine goes to code, and judgment goes to the role LLM with that scoped evidence and flags.
+5. **Authority and stock checks run.** Over-limit or flagged approvals get held instead of silently passing.
+6. **Real software changes.** The action writes through the application's native API, reads it back to confirm, and only then sends an email or chat message linked to that record.
+
+Take a Supply Chain Manager reviewing a draft Purchase Order. That single decision leaves behind three views:
+- **What the app records:** a PO status in the ERP and an email in an inbox, with separate native IDs.
+- **What the employee saw:** the scoped evidence, active policy, and decision.
+- **What the simulator knows:** the hidden regime that caused the shortage, what was visible, the code flags, the JEV route, the active policy version, and any holds or rejections.
 
 ### The whole company
 
 <p align="center"><img src="docs/assets/company-map.png" alt="Three layers: people decide, real software keeps the records, and one clock moves everything. ERPNext holds sales, finance and purchasing, QMS holds quality, InvenTree holds designs, Odoo runs the factory and Gitea holds service tickets." width="900"></p>
 
-The fork copies engine and registered component state. It does not clone running business applications.
+`Engine.fork()` copies engine and registered component state at the current committed boundary. When external applications are attached, `fork()` locks the run and requires a snapshot hook at that boundary; it does not automatically clone live Docker databases.
 
-Norvale answers six questions, each with its own system:
+Norvale exports nine source namespaces:
 
-| Question | Software |
+| Question | Software / Source |
 | --- | --- |
 | What was ordered, bought, shipped and paid? | ERPNext |
 | Is the lot good? | ERPNext Quality, on a separate QMS site |
 | What is the current design? | InvenTree (PLM) |
 | What happened on the factory floor? | Odoo (MES) |
 | Which service work is open? | Gitea |
-| Who told whom? | Mail and Matrix chat |
+| Who told whom? | Mail (SMTP/IMAP) and Matrix chat |
+| Who has which role and schedule? | Master Directory and Calendar |
 
 ## Build your own
 
@@ -142,15 +151,29 @@ print(company.state["inspections"])  # {'A': [550, 'out of range']}
 
 The sample arrives at 08:45, waits for the analyst's 09:00 shift, and finishes at 09:10.
 
+## Zero-context demo suite
+
+Start with [`demo/README.md`](demo/README.md) for a self-contained offline walkthrough (no Docker, live services, or paid API calls):
+
+| Artifact | What it shows |
+| --- | --- |
+| [`demo/overview.html`](demo/overview.html) | 4-stage architecture, interactive A–L operating loop, and 3 design boundaries |
+| [`demo/data-viewer.html`](demo/data-viewer.html) | Two-dataset read-only viewer: frozen 120-day baseline (ERPNext, Gitea, Email) + Days 1–13 preview of the 8-app Delta lake stack |
+| [`demo/engine_ontology_and_apis.ipynb`](demo/engine_ontology_and_apis.ipynb) ([HTML](demo/engine_ontology_and_apis.html)) | All 12 registered component types, all 31 public `Engine` members, shift/obligation/observation demos, minute-by-minute counterfactual `Engine.fork()` with real-world implications, and Managed Services running on the same `Engine` |
+| [`demo/harness-vision.html`](demo/harness-vision.html) | End-to-end extraction harness and enterprise world-model evaluation roadmap |
+
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| [`packages/engine`](packages/engine/README.md) | Clock, event queue, SQLite checkpoints and forking. Knows nothing about any company |
-| [`packages/components`](packages/components/README.md) | Reusable parts, such as a heated tank and application clients |
-| [`packages/environments`](packages/environments/README.md) | Norvale: roles, rules, software integrations and lake |
-| `contracts` | Offline tests |
-| `docs` | [Architecture](docs/ARCHITECTURE.md), [roles and software](docs/roles-and-software.md), [behaviour](docs/BEHAVIOUR.md), [generating a run](docs/GENERATING.md) |
+| [`packages/engine`](packages/engine/README.md) | Company-, process-, and component-agnostic kernel: clock, scheduling, SQLite checkpoints, locking, and `Engine.fork()` |
+| [`packages/components`](packages/components/README.md) | Building blocks of a company (plant, tank, roles, stock, demand, and native app clients); each component can hold its own physics and prompts |
+| [`packages/environments`](packages/environments/README.md) | Reusable company setups wired to their software stack (Norvale and Managed Services) |
+| [`demo`](demo/README.md) | Offline zero-context demo suite (overview, 2-dataset viewer, Engine ontology notebook) |
+| [`contracts`](contracts/README.md) | Cross-package contract and offline E2E lifecycle tests ([`test_e2e_enterprise_lifecycle.py`](contracts/test_e2e_enterprise_lifecycle.py)) |
+| [`docs`](docs/README.md) | [Architecture](docs/ARCHITECTURE.md), [roles and software](docs/roles-and-software.md), [behaviour](docs/BEHAVIOUR.md), [generating a run](docs/GENERATING.md) |
+| [`scripts`](scripts/README.md) | Offline checks, figure generation, and run utilities |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | PR workflow, A–L change contract, and testing standards (avoiding AI test anti-patterns) |
 
 ## Tests
 
@@ -165,10 +188,11 @@ Tests that need the frozen dataset are skipped here. Known behaviour gaps are ma
 
 ## Status and limits
 
-- Norvale has completed 14-day runs with fixed rules on earlier code; one verified run collected 2,826 records. This exact version has not had a full-stack run.
-- The quality, finance, planner and process-engineer roles are off by default (`NORVALE_BEHAVIOUR_ROLES=1`) and have not yet run in a full simulation. [Open findings](https://github.com/debsagar/enterpriseengine/issues/122) must be fixed before model-driven runs.
+- **120-day verified baseline (3-app stack: ERPNext, Gitea, Email):** frozen and verified on earlier code (`2027-01-01` to `2027-04-30`: 258 orders, 328 production jobs, 15 maintenance jobs, 3,821 native documents).
+- **Latest 9-source live run (all roles active, model-driven):** ran on the Codex backend branch (`debsagar/enterpriseengine` PR #126, commit `c0fe189`), producing 73 daily manifests (`2027-01-01` to `2027-03-14`, 11,779 versioned lake rows, no failed sources reported; `run_completed: false` / `ok: false` because the 180-day run stopped at Day 73). This exact `qpiai/dev` checkout has not had a full-stack run yet.
+- **Known limits:** live multi-container forking across external apps still requires per-service snapshot hooks; JEV standing-policy promotion to code is still open; no extraction harness or benchmark score is claimed yet.
 - The bootstrap uses fixed development passwords. Never expose the stack to the internet.
 
 ## Development
 
-This is a minimal snapshot of [`debsagar/enterpriseengine`](https://github.com/debsagar/enterpriseengine) at `dev` commit `eeb2ed8`, without the dataset, notebooks and maintainer tooling. Development happens there; send changes and issues to that repository.
+`qpiai/enterpriseengine` is the primary repository for EnterpriseEngine (seeded from `debsagar/enterpriseengine` through `dev` commit `6a2f01e` / PR #123 plus the demo suite, `CONTRIBUTING.md`, directory READMEs, and offline E2E lifecycle tests). Open issues and pull requests targeting `dev` here, and read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening changes.

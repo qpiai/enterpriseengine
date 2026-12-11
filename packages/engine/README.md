@@ -19,13 +19,13 @@
 
 </div>
 
-A day of work is a list of things that happen at certain times, done by people with limited hours. The engine runs that list. It knows nothing about any particular company: you bring the work, it brings the time.
+The kernel is company-, process-, and component-agnostic. Because the `engine` only cares about time, all it needs is a clean clock throughout the process, along with scheduling, checkpoints, locking, and `Engine.fork()`. You bring the company and its behaviour; the engine runs the clock.
 
 It enables developers to:
 
 - **Schedule:** give work to roles with shifts, staff counts and queues.
 - **Resume:** reopen a stopped run from its last committed event, with finished work kept.
-- **Fork:** copy a run and continue the copy differently.
+- **Fork:** advance to a decision point, commit, and call `Engine.fork()` to copy the state, change one policy or decision, and let both timelines diverge.
 - **Write:** send records to outside software, look them up after a crash, and read them back.
 - **Inspect:** list the history, decisions and writes behind a run.
 
@@ -140,5 +140,5 @@ uv run python -m unittest discover -s packages/engine/tests
 
 ## Limits
 
-- A fork copies engine and registered component state. If outside software is attached, you must supply a function (the snapshot hook) that copies it.
+- `Engine.fork()` copies engine and registered component state at the current committed boundary (it rejects calls inside an active event handler). If external apps are attached, `fork()` locks the run and requires a snapshot hook at that boundary.
 - The library supports Python 3.10+; this workspace setup needs 3.11+. It runs on POSIX systems.
