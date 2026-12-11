@@ -19,7 +19,7 @@
 
 </div>
 
-Norvale sells, buys, makes, tests, ships and gets paid. Its records live in real applications, and its roles act under rules and permissions. This package holds the company: its people, what they may do, and the connections to its software.
+`environments` is the package where you assemble components into a specific company setup and wire it to its software stack so whole companies can be reused. You can approximate a real company by cloning its software stack, roles, and policies, though getting that design right is where most of the real work lives. Its first full company is **Norvale**, a manufacturer that sells, buys, makes, inspects, ships, and bills on real open-source applications (alongside a **Managed Services** consumer proving the engine is not Norvale-specific).
 
 It enables developers to:
 
@@ -70,7 +70,7 @@ You need a Linux Docker host with enough memory for several business application
    export NORVALE_CLOCK_LIB="$PWD/env-cache/lib"
    ```
 
-3. Make a 14-day version of the scenario. The default is 90 days, and only 14-day runs have completed:
+3. Make a 14-day version of the scenario for a quick local smoke test (the default is 90 days):
 
    ```bash
    sed 's/"days": 90/"days": 14/' packages/environments/src/environments/norvale/scenarios/norvale-q1.json > ../norvale-14.json
@@ -86,11 +86,13 @@ Without `--offline`, the run makes **paid** calls with no built-in spending limi
 
 ## How it works
 
-1. **A record needs attention.** Stock is low, a batch failed or an invoice arrived.
-2. **Code gathers the facts** from the applications and the run's own state. Some reads use the role's own account; others do not yet.
-3. **Someone chooses.** A rule handles routine work, and a model can handle judgment.
-4. **The rules check the choice.** Limits, evidence, stock and release can stop it.
-5. **The application records it.** The result is read back before the company moves on.
+Real enterprises do not run on pure judgment: some behaviour is physics, most of it is routine procedure covered by policy, and only a slice actually needs judgment.
+
+1. **A record opens a case.** Stock drops, a batch fails inspection, or an invoice arrives.
+2. **Code checks the facts first.** Evidence is gathered from the applications and the run's own state (some reads use the role's own account; others do not yet). Hidden regimes and future schedules stay private.
+3. **Policy or JEV decides.** If a standing policy covers it, code handles it. Otherwise JEV routes routine work to code and judgment cases to the role LLM with scoped evidence and flags.
+4. **Authority and stock checks run.** Over-limit or flagged actions get held instead of silently passing.
+5. **Real software records it and reads it back.** Only after the native API write is confirmed does an email or chat message go out linked to that record.
 
 ### Which software answers what
 
@@ -139,6 +141,6 @@ NORVALE_OFFLINE=1 uv run python -m unittest discover -s packages/environments/sr
 
 ## Status
 
-- Norvale has completed 14-day runs with fixed rules on earlier code. This exact version has not had a full-stack run.
-- The quality, finance, planner and process-engineer roles are off by default (`NORVALE_BEHAVIOUR_ROLES=1`) and have not yet run in a full simulation. [Open findings](https://github.com/debsagar/enterpriseengine/issues/122) must be fixed before model-driven runs.
+- **120-day verified baseline (ERPNext, Gitea, Email):** frozen and verified on earlier code (`2027-01-01` to `2027-04-30`, 3,821 native documents).
+- **Latest 9-source live run (all roles active, model-driven):** ran on the Codex backend branch (`debsagar/enterpriseengine` PR #126, commit `c0fe189`), producing 73 daily manifests (`2027-01-01` to `2027-03-14`, 11,779 versioned lake rows; stopped at Day 73). This exact `qpiai/dev` checkout has not had a full-stack run yet.
 - The stack uses fixed development passwords. Never expose it to the internet.

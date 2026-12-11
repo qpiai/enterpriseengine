@@ -4,9 +4,8 @@ Thanks for helping. This project builds a synthetic company that acts through re
 
 ## Before you start
 
-1. Read [SPEC.md](SPEC.md) (requirements **R1–R20**) and [DECISIONS.md](DECISIONS.md). Settled decisions are not reopened in PRs; propose a new decision in an issue instead.
-2. Read [README.md](README.md) → [docs/HANDOFF.md](docs/HANDOFF.md) → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Read [docs/PROVENANCE.md](docs/PROVENANCE.md) before making claims about the delivered dataset.
-3. Employee behaviour (roles, triggers, decisions, messages) follows [docs/BEHAVIOUR.md](docs/BEHAVIOUR.md).
+1. Read [README.md](README.md) → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) → [docs/BEHAVIOUR.md](docs/BEHAVIOUR.md).
+2. Cite the relevant requirement ID (R1–R20) in every issue and PR.
 
 ## PR workflow
 
@@ -18,11 +17,11 @@ Thanks for helping. This project builds a synthetic company that acts through re
 
    ```bash
    uv sync --locked --all-packages
-   NORVALE_OFFLINE=1 uv run pytest contracts/ packages/engine/tests/
-   uv run ruff check .
-   uv run ruff format --check .
+   export NORVALE_OFFLINE=1
+   uv run python -m unittest discover -s packages/engine/tests
+   uv run python -m unittest discover -s contracts
+   uv run python -m unittest discover -s packages/environments/src/environments/norvale/integrations -t packages/environments/src
    uv run python scripts/check_versions.py
-   python3 scripts/check_data.py
    ```
 
 6. Open a PR to `dev`. Never push directly to `dev` or `main`, and never merge your own PR. The PR description must include:
@@ -47,7 +46,7 @@ Tests here protect business behaviour, not lines of code. Reviewers reject tests
 
 ### 1. No tautological tests
 
-Derive assertions from [SPEC.md](SPEC.md) requirements and business invariants, never by re-computing the implementation's own math.
+Derive assertions from requirements (R1–R20) and business invariants, never by re-computing the implementation's own math.
 
 - ❌ `assert result == price * qty * (1 - discount)` copied from the function under test.
 - ✅ `assert branch_b_records.isdisjoint(branch_a_records)` because R3 says one branch's writes never appear in another.
@@ -77,4 +76,4 @@ A test is only useful if breaking the business rule makes it fail. Before submit
 
 ## Questions
 
-Open an issue with the relevant requirement ID. For maintainer procedures, see [MAINTAINING.md](MAINTAINING.md).
+Open an issue on `qpiai/enterpriseengine` with the relevant requirement ID.
