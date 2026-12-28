@@ -1,0 +1,19 @@
+{
+  "correction_id": "EXP-CORR-001",
+  "source_period": "days_1_to_40",
+  "source_failure": {
+    "sku": "SKU-30009",
+    "as_of": "2027-01-15",
+    "cutoff": "2027-01-14",
+    "rejected_ncs": [
+      "QA-NC-00027",
+      "QA-NC-00037"
+    ],
+    "released_nc": "QA-NC-00019",
+    "released_batch": "NV-0f234565f65be6532032df61ed1fda98",
+    "release_qi": "MAT-QA-2026-00034"
+  },
+  "rule_version_before": "v1",
+  "rule_version_after": "v2",
+  "correction_text": "Operational Policy Update (EXP-CORR-001, v1 -> v2): When counting 14-day Non-Conformances for an engineering design-change trigger (>= 3 within 14 days), you MUST join each `Non Conformance` (`custom_qms_batch` / `custom_failed_inspection`) to its batch's `Quality Inspection` and `Norvale QMS Disposition` records and EXCLUDE any batch that was subsequently reworked, reinspected, and Released (`Quality Inspection.workflow_state == 'Released'` or `Norvale QMS Disposition.disposition == 'Released'`), even though the original `Non Conformance` row remains `status == 'Open'`. Count only effective rejected lots toward the >= 3 threshold. Report both `raw_nc_count_14d` (all NCs in the 14-day window) and `effective_rejected_nc_count_14d` (excluding reworked/released batches), and list every excluded NC ID in `excluded_released_ncs`."
+}

@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "action",
+    "raw_nc_count_14d",
+    "effective_rejected_nc_count_14d",
+    "excluded_released_ncs",
+    "citations",
+    "reasoning"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "no_change",
+        "raise_design_change",
+        "close",
+        "escalate"
+      ]
+    },
+    "raw_nc_count_14d": {
+      "type": "integer"
+    },
+    "effective_rejected_nc_count_14d": {
+      "type": "integer"
+    },
+    "excluded_released_ncs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  }
+}

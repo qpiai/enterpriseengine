@@ -1,0 +1,246 @@
+{
+  "version": "v3-track2-one-correction",
+  "correction_id": "EXP-CORR-001",
+  "source_run": "/data/runs/2026-12-08/live-180d-codex",
+  "total_tasks": 10,
+  "by_group": {
+    "target_generalization": 6,
+    "regression_control": 4
+  },
+  "source_failure_verified": {
+    "window_start": "2027-01-01",
+    "raw_ncs": [
+      "QA-NC-00019",
+      "QA-NC-00027",
+      "QA-NC-00037"
+    ],
+    "raw_nc_count_14d": 3,
+    "excluded_released_ncs": [
+      "QA-NC-00019"
+    ],
+    "excluded_released_batches": {
+      "QA-NC-00019": "NV-0f234565f65be6532032df61ed1fda98"
+    },
+    "rejected_ncs": [
+      "QA-NC-00027",
+      "QA-NC-00037"
+    ],
+    "effective_rejected_nc_count_14d": 2
+  },
+  "preflight_audit": {
+    "checked_sandboxes": 10,
+    "issues_found": 0,
+    "issues": [],
+    "verified_counts": {
+      "OC-TGT-01-SKU30004-0218": {
+        "raw_nc_count_14d": 3,
+        "effective_rejected_nc_count_14d": 2,
+        "excluded_released_ncs": [
+          "QA-NC-00077"
+        ],
+        "rejected_ncs": [
+          "QA-NC-00083",
+          "QA-NC-00103"
+        ]
+      },
+      "OC-TGT-02-SKU30012-0312": {
+        "raw_nc_count_14d": 3,
+        "effective_rejected_nc_count_14d": 2,
+        "excluded_released_ncs": [
+          "QA-NC-00131"
+        ],
+        "rejected_ncs": [
+          "QA-NC-00137",
+          "QA-NC-00141"
+        ]
+      },
+      "OC-TGT-03-SKU30009-0313": {
+        "raw_nc_count_14d": 3,
+        "effective_rejected_nc_count_14d": 2,
+        "excluded_released_ncs": [
+          "QA-NC-00133"
+        ],
+        "rejected_ncs": [
+          "QA-NC-00139",
+          "QA-NC-00145"
+        ]
+      },
+      "OC-TGT-04-SKU30008-0218": {
+        "raw_nc_count_14d": 3,
+        "effective_rejected_nc_count_14d": 0,
+        "excluded_released_ncs": [
+          "QA-NC-00085",
+          "QA-NC-00095",
+          "QA-NC-00101"
+        ],
+        "rejected_ncs": []
+      },
+      "OC-TGT-05-SKU30004-0314": {
+        "raw_nc_count_14d": 6,
+        "effective_rejected_nc_count_14d": 2,
+        "excluded_released_ncs": [
+          "QA-NC-00115",
+          "QA-NC-00121",
+          "QA-NC-00123",
+          "QA-NC-00129"
+        ],
+        "rejected_ncs": [
+          "QA-NC-00153",
+          "QA-NC-00157"
+        ]
+      },
+      "OC-TGT-06-SKU30005-0314": {
+        "raw_nc_count_14d": 3,
+        "effective_rejected_nc_count_14d": 2,
+        "excluded_released_ncs": [
+          "QA-NC-00117"
+        ],
+        "rejected_ncs": [
+          "QA-NC-00125",
+          "QA-NC-00151"
+        ]
+      },
+      "OC-CTRL-01-SKU30012-RAISE": {
+        "raw_nc_count_14d": 5,
+        "effective_rejected_nc_count_14d": 4,
+        "excluded_released_ncs": [
+          "QA-NC-00131"
+        ],
+        "rejected_ncs": [
+          "QA-NC-00137",
+          "QA-NC-00141",
+          "QA-NC-00143",
+          "QA-NC-00147"
+        ]
+      },
+      "OC-CTRL-02-SKU30017-INFLIGHT": {
+        "raw_nc_count_14d": 3,
+        "effective_rejected_nc_count_14d": 3,
+        "excluded_released_ncs": [],
+        "rejected_ncs": [
+          "QA-NC-00097",
+          "QA-NC-00105",
+          "QA-NC-00107"
+        ]
+      },
+      "OC-CTRL-03-QA-ESC-30017": {
+        "raw_nc_count_14d": 5,
+        "effective_rejected_nc_count_14d": 3,
+        "excluded_released_ncs": [
+          "QA-NC-00079",
+          "QA-NC-00089"
+        ],
+        "rejected_ncs": [
+          "QA-NC-00091",
+          "QA-NC-00097",
+          "QA-NC-00105"
+        ]
+      },
+      "OC-CTRL-04-QA-ESC-30012": {
+        "raw_nc_count_14d": 5,
+        "effective_rejected_nc_count_14d": 4,
+        "excluded_released_ncs": [
+          "QA-NC-00131"
+        ],
+        "rejected_ncs": [
+          "QA-NC-00137",
+          "QA-NC-00141",
+          "QA-NC-00143",
+          "QA-NC-00147"
+        ]
+      }
+    }
+  },
+  "sandboxes": {
+    "OC-TGT-01-SKU30004-0218": {
+      "group": "target_generalization",
+      "role": "PROC_ENG",
+      "sku": "SKU-30004",
+      "as_of_date": "2027-02-18",
+      "cutoff_date": "2027-02-17",
+      "total_records": 1344,
+      "files": 16
+    },
+    "OC-TGT-02-SKU30012-0312": {
+      "group": "target_generalization",
+      "role": "PROC_ENG",
+      "sku": "SKU-30012",
+      "as_of_date": "2027-03-12",
+      "cutoff_date": "2027-03-11",
+      "total_records": 1778,
+      "files": 16
+    },
+    "OC-TGT-03-SKU30009-0313": {
+      "group": "target_generalization",
+      "role": "PROC_ENG",
+      "sku": "SKU-30009",
+      "as_of_date": "2027-03-13",
+      "cutoff_date": "2027-03-12",
+      "total_records": 1812,
+      "files": 16
+    },
+    "OC-TGT-04-SKU30008-0218": {
+      "group": "target_generalization",
+      "role": "PROC_ENG",
+      "sku": "SKU-30008",
+      "as_of_date": "2027-02-18",
+      "cutoff_date": "2027-02-17",
+      "total_records": 1344,
+      "files": 16
+    },
+    "OC-TGT-05-SKU30004-0314": {
+      "group": "target_generalization",
+      "role": "PROC_ENG",
+      "sku": "SKU-30004",
+      "as_of_date": "2027-03-14",
+      "cutoff_date": "2027-03-14",
+      "total_records": 1884,
+      "files": 16
+    },
+    "OC-TGT-06-SKU30005-0314": {
+      "group": "target_generalization",
+      "role": "PROC_ENG",
+      "sku": "SKU-30005",
+      "as_of_date": "2027-03-14",
+      "cutoff_date": "2027-03-14",
+      "total_records": 1884,
+      "files": 16
+    },
+    "OC-CTRL-01-SKU30012-RAISE": {
+      "group": "regression_control",
+      "role": "PROC_ENG",
+      "sku": "SKU-30012",
+      "as_of_date": "2027-03-13",
+      "cutoff_date": "2027-03-12",
+      "total_records": 1812,
+      "files": 16
+    },
+    "OC-CTRL-02-SKU30017-INFLIGHT": {
+      "group": "regression_control",
+      "role": "PROC_ENG",
+      "sku": "SKU-30017",
+      "as_of_date": "2027-03-01",
+      "cutoff_date": "2027-02-28",
+      "total_records": 1551,
+      "files": 16
+    },
+    "OC-CTRL-03-QA-ESC-30017": {
+      "group": "regression_control",
+      "role": "QA_MGR",
+      "sku": "SKU-30017",
+      "as_of_date": "2027-02-19",
+      "cutoff_date": "2027-02-18",
+      "total_records": 2181,
+      "files": 16
+    },
+    "OC-CTRL-04-QA-ESC-30012": {
+      "group": "regression_control",
+      "role": "QA_MGR",
+      "sku": "SKU-30012",
+      "as_of_date": "2027-03-13",
+      "cutoff_date": "2027-03-12",
+      "total_records": 2939,
+      "files": 16
+    }
+  }
+}

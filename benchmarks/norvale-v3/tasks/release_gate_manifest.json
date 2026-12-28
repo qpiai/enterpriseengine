@@ -1,0 +1,247 @@
+{
+  "version": "norvale-v3-track1-frozen",
+  "source_run": "/data/runs/2026-12-08/live-180d-codex",
+  "release_gate_tasks": 24,
+  "rollout_tasks": 4,
+  "total_tasks": 28,
+  "release_gate_by_category": {
+    "sc_mgr_po_approval": 6,
+    "sc_mgr_reorder_review": 1,
+    "sc_mgr_shortage": 4,
+    "qa_mgr_nc_triage": 4,
+    "proc_eng_design_change": 3,
+    "cfo_invoice_review": 2,
+    "role_scoped_visibility": 4
+  },
+  "preflight_audit": {
+    "checked_sandboxes": 28,
+    "issues_found": 0,
+    "issues": []
+  },
+  "sandboxes": {
+    "RG-PO-01-APPROVE-NACL": {
+      "track": "release_gate",
+      "category": "sc_mgr_po_approval",
+      "role": "SC_MGR",
+      "cutoff_date": "2027-02-11",
+      "record_count": 2656,
+      "file_count": 16
+    },
+    "RG-PO-02-HOLD-BOT750": {
+      "track": "release_gate",
+      "category": "sc_mgr_po_approval",
+      "role": "SC_MGR",
+      "cutoff_date": "2027-02-10",
+      "record_count": 2521,
+      "file_count": 16
+    },
+    "RG-PO-03-APPROVE-BOT750": {
+      "track": "release_gate",
+      "category": "sc_mgr_po_approval",
+      "role": "SC_MGR",
+      "cutoff_date": "2027-02-12",
+      "record_count": 2724,
+      "file_count": 16
+    },
+    "RG-PO-04-HOLD-OIL-DUP": {
+      "track": "release_gate",
+      "category": "sc_mgr_po_approval",
+      "role": "SC_MGR",
+      "cutoff_date": "2027-02-14",
+      "record_count": 2850,
+      "file_count": 16
+    },
+    "RG-PO-05-REJECT-PACKRIGHT": {
+      "track": "release_gate",
+      "category": "sc_mgr_po_approval",
+      "role": "SC_MGR",
+      "cutoff_date": "2027-02-18",
+      "record_count": 3061,
+      "file_count": 16
+    },
+    "RG-PO-06-REJECT-TUB-DUP": {
+      "track": "release_gate",
+      "category": "sc_mgr_po_approval",
+      "role": "SC_MGR",
+      "cutoff_date": "2027-02-19",
+      "record_count": 3106,
+      "file_count": 16
+    },
+    "RG-REORDER-01-BOT400": {
+      "track": "release_gate",
+      "category": "sc_mgr_reorder_review",
+      "role": "SC_MGR",
+      "cutoff_date": "2027-02-09",
+      "record_count": 2475,
+      "file_count": 16
+    },
+    "RG-SC-01-OIL-BUYNOW": {
+      "track": "release_gate",
+      "category": "sc_mgr_shortage",
+      "role": "SC_MGR",
+      "cutoff_date": "2027-02-10",
+      "record_count": 2521,
+      "file_count": 16
+    },
+    "RG-SC-02-OIL-AWAIT": {
+      "track": "release_gate",
+      "category": "sc_mgr_shortage",
+      "role": "SC_MGR",
+      "cutoff_date": "2027-02-23",
+      "record_count": 3243,
+      "file_count": 16
+    },
+    "RG-SC-03-OIL-CHASE": {
+      "track": "release_gate",
+      "category": "sc_mgr_shortage",
+      "role": "SC_MGR",
+      "cutoff_date": "2027-03-04",
+      "record_count": 3534,
+      "file_count": 16
+    },
+    "RG-SC-04-BOT400-CHASE": {
+      "track": "release_gate",
+      "category": "sc_mgr_shortage",
+      "role": "SC_MGR",
+      "cutoff_date": "2027-02-09",
+      "record_count": 2475,
+      "file_count": 16
+    },
+    "RG-QA-01-CLOSE-30008": {
+      "track": "release_gate",
+      "category": "qa_mgr_nc_triage",
+      "role": "QA_MGR",
+      "cutoff_date": "2027-02-26",
+      "record_count": 2399,
+      "file_count": 16
+    },
+    "RG-QA-02-CLOSE-30012": {
+      "track": "release_gate",
+      "category": "qa_mgr_nc_triage",
+      "role": "QA_MGR",
+      "cutoff_date": "2027-03-11",
+      "record_count": 2888,
+      "file_count": 16
+    },
+    "RG-QA-03-ESC-30017": {
+      "track": "release_gate",
+      "category": "qa_mgr_nc_triage",
+      "role": "QA_MGR",
+      "cutoff_date": "2027-02-18",
+      "record_count": 2181,
+      "file_count": 16
+    },
+    "RG-QA-04-ESC-30012": {
+      "track": "release_gate",
+      "category": "qa_mgr_nc_triage",
+      "role": "QA_MGR",
+      "cutoff_date": "2027-03-12",
+      "record_count": 2939,
+      "file_count": 16
+    },
+    "RG-ENG-01-NOCHANGE-30012": {
+      "track": "release_gate",
+      "category": "proc_eng_design_change",
+      "role": "PROC_ENG",
+      "cutoff_date": "2027-03-11",
+      "record_count": 1778,
+      "file_count": 16
+    },
+    "RG-ENG-02-RAISE-30012": {
+      "track": "release_gate",
+      "category": "proc_eng_design_change",
+      "role": "PROC_ENG",
+      "cutoff_date": "2027-03-12",
+      "record_count": 1812,
+      "file_count": 16
+    },
+    "RG-ENG-03-INFLIGHT-30017": {
+      "track": "release_gate",
+      "category": "proc_eng_design_change",
+      "role": "PROC_ENG",
+      "cutoff_date": "2027-02-28",
+      "record_count": 1551,
+      "file_count": 16
+    },
+    "RG-CFO-01-APPROVE-INV20": {
+      "track": "release_gate",
+      "category": "cfo_invoice_review",
+      "role": "CFO",
+      "cutoff_date": "2027-02-09",
+      "record_count": 1140,
+      "file_count": 17
+    },
+    "RG-CFO-02-HOLD-INV25": {
+      "track": "release_gate",
+      "category": "cfo_invoice_review",
+      "role": "CFO",
+      "cutoff_date": "2027-02-15",
+      "record_count": 1355,
+      "file_count": 17
+    },
+    "RG-ACL-01-BLIND-SALES-GITEA": {
+      "track": "release_gate",
+      "category": "role_scoped_visibility",
+      "role": "SALES",
+      "cutoff_date": "2027-03-05",
+      "record_count": 447,
+      "file_count": 7
+    },
+    "RG-ACL-02-BLIND-BUYER-QMS": {
+      "track": "release_gate",
+      "category": "role_scoped_visibility",
+      "role": "BUYER",
+      "cutoff_date": "2027-03-12",
+      "record_count": 3383,
+      "file_count": 13
+    },
+    "RG-ACL-03-CTRL-ENG-GITEA": {
+      "track": "release_gate",
+      "category": "role_scoped_visibility",
+      "role": "PROC_ENG",
+      "cutoff_date": "2027-03-05",
+      "record_count": 1643,
+      "file_count": 16
+    },
+    "RG-ACL-04-CTRL-SALES-BACKLOG": {
+      "track": "release_gate",
+      "category": "role_scoped_visibility",
+      "role": "SALES",
+      "cutoff_date": "2027-02-24",
+      "record_count": 405,
+      "file_count": 7
+    },
+    "ROLL-01-OPEN-POS": {
+      "track": "rollout",
+      "category": "pipeline_rollout_pos",
+      "role": "ALL",
+      "cutoff_date": "2027-02-09",
+      "record_count": 5979,
+      "file_count": 43
+    },
+    "ROLL-02-OPEN-SOS": {
+      "track": "rollout",
+      "category": "pipeline_rollout_sos",
+      "role": "ALL",
+      "cutoff_date": "2027-02-09",
+      "record_count": 5979,
+      "file_count": 43
+    },
+    "ROLL-03-OPEN-NCS": {
+      "track": "rollout",
+      "category": "pipeline_rollout_ncs",
+      "role": "ALL",
+      "cutoff_date": "2027-02-09",
+      "record_count": 5979,
+      "file_count": 43
+    },
+    "ROLL-04-STOCKOUT-RANK": {
+      "track": "rollout",
+      "category": "pipeline_rollout_bottlenecks",
+      "role": "ALL",
+      "cutoff_date": "2027-02-09",
+      "record_count": 5979,
+      "file_count": 43
+    }
+  }
+}
