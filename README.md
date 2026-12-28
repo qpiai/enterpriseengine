@@ -213,6 +213,7 @@ See the [December 24 engineering checkpoint](docs/HANDOFF.md) for the runtime ve
 export NORVALE_OFFLINE=1
 uv run python -m unittest discover -s packages/engine/tests
 uv run python -m unittest discover -s contracts
+uv run python -m pytest -q contracts/test_e2e_enterprise_lifecycle.py
 uv run python -m unittest discover -s packages/environments/src/environments/norvale/integrations -t packages/environments/src
 ```
 
