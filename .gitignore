@@ -30,3 +30,5 @@ env-cache/
 # Benchmark generated sandboxes & raw traces
 benchmarks/*/sandboxes/
 benchmarks/*/traces/
+
+/attic/

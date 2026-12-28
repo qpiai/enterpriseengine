@@ -192,6 +192,8 @@ Start with [`demo/README.md`](demo/README.md) for a self-contained offline walkt
 
 ## Repository layout
 
+See the [December 24 engineering checkpoint](docs/HANDOFF.md) for the runtime version, extraction experiments and known evaluation issues.
+
 | Path | Contents |
 | --- | --- |
 | [`packages/engine`](packages/engine/README.md) | Company-, process-, and component-agnostic kernel: clock, scheduling, SQLite checkpoints, locking, and `Engine.fork()` |
